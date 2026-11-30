@@ -334,6 +334,8 @@ h1, h2, .lede, .garantias, .dores li, .legenda p { text-shadow: 0 1px 2px rgba(7
 .tambem span { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--linha); font-size: 14px; color: var(--texto); }
 @media (max-width: 900px) { .jeitos { grid-template-columns: 1fr; } }
 /* 15/11: as dores, o ganho de cada agente e a assinatura do rodapé */
+.rosto .mora { margin: 8px 0 4px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--linha); font-size: 15px; line-height: 1.45; color: var(--texto); }
+.voz-ou-texto { margin-top: 14px; max-width: 40em; padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--linha); font-size: 15.5px; line-height: 1.5; color: var(--texto); }
 .dores .sai { display: block; margin-top: 6px; color: var(--teal-claro, #5FF0D6); font-weight: 700; }
 .dores { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; max-width: 34em; }
 .dores li { position: relative; padding: 12px 14px 12px 40px; border-radius: 14px; background: rgba(14, 30, 33, .55); border: 1px solid var(--linha); color: var(--texto); font-size: 16px; line-height: 1.45;
@@ -463,7 +465,7 @@ html[data-v] { --d3-g2: 255, 138, 61; }
       <div class="esq">
         <p class="rotulo">Atendimento e secretária com IA · Instagram e WhatsApp</p>
         <h1 style="margin-top:16px">Seu cliente pergunta. <em>O Sol responde na hora.</em></h1>
-        <p class="lede">No Instagram e no WhatsApp, 24 horas, com os seus preços e o seu jeito, como alguém da casa. E a <b>Dora</b>, a sua secretária no WhatsApp, cuida da agenda e não deixa ninguém sem retorno.</p>
+        <p class="lede">Uma linha no <b>WhatsApp</b> e no <b>Instagram</b> do seu negócio que responde 24 horas, com os seus preços e o seu jeito. E a <b>Dora</b>, a sua secretária numa linha de WhatsApp: você fala com ela, ela organiza a agenda e não deixa ninguém sem retorno.</p>
         <p class="para-quem"><span>Para</span> <a href="#negocios" data-ir-ramo="pousada">pousadas</a> <a href="#negocios" data-ir-ramo="clinica">clínicas</a> <a href="#negocios" data-ir-ramo="dentista">dentistas</a> <a href="#negocios" data-ir-ramo="salao">salões</a> <a href="#negocios" data-ir-ramo="imobiliaria">imobiliárias</a> <a href="#negocios" data-ir-ramo="confeitaria">confeitarias</a> <a href="#negocios" data-ir-ramo="loja">lojas</a> <span>e o seu negócio.</span></p>
         <div class="acoes">
           <a class="bt" href="entrar.html?criar=1">Testar grátis agora <span aria-hidden="true">→</span></a>
@@ -507,12 +509,15 @@ html[data-v] { --d3-g2: 255, 138, 61; }
       <div class="esq">
         <p class="rotulo">Os dois agentes</p>
         <h2 style="margin-top:12px">Dois agentes. Cada um no seu lugar.</h2>
-        <p class="lede">Não é chatbot de menu ("digite 1"). O <b>Sol</b> conversa com os seus clientes; a <b>Dora</b> é um número de WhatsApp que fala só com você. Sem app novo, sem chip novo.</p>
+        <p class="lede">Não é chatbot de menu ("digite 1"). São duas linhas dentro do WhatsApp: o <b>Sol</b> atende os seus clientes no WhatsApp e no Instagram do negócio; a <b>Dora</b> é a linha que fala só com você. Sem app novo para baixar.</p>
+        <p class="voz-ou-texto"><b>Texto ou voz, você escolhe.</b> O Sol pode responder em áudio no WhatsApp quando o cliente manda áudio. A resposta em voz gasta mais IA que a de texto, por isso vem desligada e você liga se quiser. A Dora entende os seus áudios e responde por escrito.</p>
         <div class="cartoes-rosto">
           <article class="rosto vidro"><h3>Sol</h3><p class="papel">Agente de atendimento · para os seus clientes</p>
+            <p class="mora"><b>Onde mora:</b> no <b>WhatsApp</b> e no <b>Instagram</b> do seu negócio. É ali que os clientes chegam, e ele atende cada um.</p>
             <p class="ganho">Você para de perder venda por demora.</p>
             <ul><li>Responde na hora, de madrugada e no fim de semana</li><li>Fala dos seus serviços e preços, do seu jeito</li><li>Anota pedidos, visitas e orçamentos para você</li><li>Entende áudio e foto</li><li>Nunca inventa preço nem prazo: o que não sabe, passa para você</li></ul></article>
           <article class="rosto otto vidro"><h3>Dora</h3><p class="papel">Secretária · um número no seu WhatsApp <span class="selo" id="selo-otto">chega em breve</span></p>
+            <p class="mora"><b>Onde mora:</b> numa <b>linha de WhatsApp</b> só para você. Você manda texto ou áudio, ela preenche a agenda, o CRM e as notas, e te responde.</p>
             <p class="ganho">Você para de esquecer quem pediu horário.</p>
             <ul><li>Marca atendimento, visita e entrega na agenda</li><li>Anota o que você pedir, por texto, áudio ou foto</li><li>Confirma os horários que os clientes pediram</li><li>Guarda nota fiscal e comprovante no seu Google Drive</li><li>De manhã, manda o seu dia; e avisa antes de cada compromisso</li></ul></article>
         </div>
@@ -724,6 +729,7 @@ html[data-v] { --d3-g2: 255, 138, 61; }
           <div class="vidro"><b>Passou do limite, não para</b><p>Ele continua respondendo. A gente avisa quando chegar a 80% e a 100% do plano.</p></div>
         </div>
         <div class="perguntas">
+          <details class="vidro"><summary>Resposta em voz custa mais?</summary><p>Sim. Cada resposta em voz gasta a IA que escreve e mais a que fala, então sai mais cara que uma de texto. Por isso é opcional: você liga a voz do Sol no WhatsApp só se quiser, e os créditos acompanham o que você usa.</p></details>
           <details class="vidro"><summary>O que a mensalidade inclui?</summary><p>A inteligência artificial (até o limite do plano), o agente ligado 24 horas nos nossos servidores, o CRM, a agenda e o app no celular e no computador, e suporte de gente da Ti Artes. Você não instala nada.</p></details>
           <details class="vidro"><summary>Tem CRM?</summary><p>Tem, em todos os planos. Cada pessoa que fala com o agente vira uma ficha sozinha, com o contato, o que pediu e em que pé está (novo, conversando, fechado ou perdido). Você move no funil, anota, marca o próximo passo (que vai para a agenda) e baixa tudo numa planilha. Com o Google Drive ligado, a planilha dos clientes fica lá também, como cópia de segurança. Dá até para pedir à Dora: "fechei com a Marina".</p></details>
           <details class="vidro"><summary>É um chatbot?</summary><p>Não. Chatbot é menu de botão ("digite 1 para preços") e resposta pronta. Aqui é um agente de inteligência artificial que conversa como gente: entende o que o cliente escreve do jeito dele, com erro de digitação, gíria, áudio e foto, lembra o que já foi dito e responde no tom que você escolheu. O que ele não sabe, não inventa: anota e passa para você.</p></details>
