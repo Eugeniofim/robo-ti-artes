@@ -334,6 +334,7 @@ h1, h2, .lede, .garantias, .dores li, .legenda p { text-shadow: 0 1px 2px rgba(7
 .tambem span { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--linha); font-size: 14px; color: var(--texto); }
 @media (max-width: 900px) { .jeitos { grid-template-columns: 1fr; } }
 /* 15/11: as dores, o ganho de cada agente e a assinatura do rodapé */
+.dores .sai { display: block; margin-top: 6px; color: var(--teal-claro, #5FF0D6); font-weight: 700; }
 .dores { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; max-width: 34em; }
 .dores li { position: relative; padding: 12px 14px 12px 40px; border-radius: 14px; background: rgba(14, 30, 33, .55); border: 1px solid var(--linha); color: var(--texto); font-size: 16px; line-height: 1.45;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
@@ -449,7 +450,7 @@ html[data-v] { --d3-g2: 255, 138, 61; }
 <nav class="nav" aria-label="Principal">
   <div class="pilula-nav">
     <a class="marca" href="#topo"><img src="logo.svg" alt="" width="32" height="32"><b><small>studio</small>Ti Artes</b></a>
-    <div class="links"><a href="#virada">Como é</a><a href="#humano">Não é chatbot</a><a href="#negocios">Para quem</a><a href="#dora">A Dora</a><a href="#app">O app</a><a href="#planos">Planos</a><a href="#perguntas">Perguntas</a></div>
+    <div class="links"><a href="#virada">Como é</a><a href="#negocios">Para quem</a><a href="#como">Como começa</a><a href="#planos">Planos</a><a href="#perguntas">Perguntas</a></div>
     <a class="entrar" href="entrar.html?entrar=1">Entrar</a>
     <a class="bt mini" href="entrar.html?criar=1">Testar grátis</a>
   </div>
@@ -460,9 +461,9 @@ html[data-v] { --d3-g2: 255, 138, 61; }
   <section class="ato heroi" id="topo" data-cena="heroi">
     <div class="miolo">
       <div class="esq">
-        <p class="rotulo">Agentes de IA humanizada · Instagram e WhatsApp</p>
-        <h1 style="margin-top:16px">Cada mensagem sem resposta é uma venda <em>que foi para outro.</em></h1>
-        <p class="lede">O <b>Sol</b> responde os seus clientes no Instagram e no WhatsApp na hora, 24 horas, com os seus preços e o seu jeito. Não é chatbot de menu: conversa como gente. A <b>Dora</b>, a sua secretária no WhatsApp, organiza o seu dia. E cada cliente cai num <b>CRM</b> que se preenche sozinho.</p>
+        <p class="rotulo">Atendimento e secretária com IA · Instagram e WhatsApp</p>
+        <h1 style="margin-top:16px">Seu cliente pergunta. <em>O Sol responde na hora.</em></h1>
+        <p class="lede">No Instagram e no WhatsApp, 24 horas, com os seus preços e o seu jeito, como alguém da casa. E a <b>Dora</b>, a sua secretária no WhatsApp, cuida da agenda e não deixa ninguém sem retorno.</p>
         <p class="para-quem"><span>Para</span> <a href="#negocios" data-ir-ramo="pousada">pousadas</a> <a href="#negocios" data-ir-ramo="clinica">clínicas</a> <a href="#negocios" data-ir-ramo="dentista">dentistas</a> <a href="#negocios" data-ir-ramo="salao">salões</a> <a href="#negocios" data-ir-ramo="imobiliaria">imobiliárias</a> <a href="#negocios" data-ir-ramo="confeitaria">confeitarias</a> <a href="#negocios" data-ir-ramo="loja">lojas</a> <span>e o seu negócio.</span></p>
         <div class="acoes">
           <a class="bt" href="entrar.html?criar=1">Testar grátis agora <span aria-hidden="true">→</span></a>
@@ -480,11 +481,12 @@ html[data-v] { --d3-g2: 255, 138, 61; }
       <div class="dir">
         <p class="hora num">23:41<small>sábado · você dormindo</small></p>
         <h2>A Marina perguntou o preço do arranjo. Você estava dormindo. <em>O Sol, não.</em></h2>
-        <p class="lede">Quem escreve à noite e não recebe resposta compra de quem responde. O agente de atendimento responde na hora, no idioma da pessoa, e deixa o pedido anotado para você ver de manhã.</p>
+        <p class="lede">Quem não recebe resposta compra de quem responde. Você reconhece alguma destas?</p>
         <ul class="dores">
-          <li><b>"Quanto custa?"</b> o dia inteiro, e você parando o que está fazendo para responder.</li>
-          <li><b>Cliente que escreveu no domingo</b> e, quando você viu, já tinha fechado com outro.</li>
-          <li><b>Pedido de orçamento</b> que ficou para depois e ninguém lembrou de retornar.</li>
+          <li><b>"Quanto custa?" o dia inteiro</b>, e você parando o trabalho para responder.<span class="sai">O Sol responde preço, prazo e horário na hora, com os seus números.</span></li>
+          <li><b>Cliente que escreveu no domingo</b> e fechou com quem respondeu primeiro.<span class="sai">Resposta em segundos, de madrugada e no fim de semana.</span></li>
+          <li><b>Orçamento que ficou para depois</b> e ninguém lembrou de retornar.<span class="sai">Cada conversa vira uma ficha no CRM, e a Dora te lembra de quem está esperando.</span></li>
+          <li><b>Agenda na cabeça</b> e recado perdido no meio do WhatsApp.<span class="sai">A Dora marca, anota e, toda manhã, te manda o seu dia.</span></li>
         </ul>
       </div>
     </div>
@@ -505,7 +507,7 @@ html[data-v] { --d3-g2: 255, 138, 61; }
       <div class="esq">
         <p class="rotulo">Os dois agentes</p>
         <h2 style="margin-top:12px">Dois agentes. Cada um no seu lugar.</h2>
-        <p class="lede">O agente de atendimento fica no Instagram (e no WhatsApp) do seu negócio, falando com os seus clientes. A Dora, a sua secretária, é um número de WhatsApp que fala só com você: salve o número dela e pronto. Sem conta nova e sem chip novo.</p>
+        <p class="lede">Não é chatbot de menu ("digite 1"). O <b>Sol</b> conversa com os seus clientes; a <b>Dora</b> é um número de WhatsApp que fala só com você. Sem app novo, sem chip novo.</p>
         <div class="cartoes-rosto">
           <article class="rosto vidro"><h3>Sol</h3><p class="papel">Agente de atendimento · para os seus clientes</p>
             <p class="ganho">Você para de perder venda por demora.</p>
@@ -541,29 +543,6 @@ html[data-v] { --d3-g2: 255, 138, 61; }
     </div>
   </section>
 
-  <!-- 4a. não é chatbot (15/11, pedido dele: "pegar bem na IA humanizada, que não é chatbot") -->
-  <section class="ato" id="humano" data-cena="humano">
-    <div class="miolo">
-      <div class="largo secao-titulo">
-        <p class="rotulo">IA humanizada</p>
-        <h2 style="margin-top:12px">Não é chatbot de menu. <em>É um agente que conversa.</em></h2>
-        <p>O seu cliente já desistiu de algum "digite 1 para preços". Aqui ele escreve do jeito dele, manda áudio ou foto, e recebe resposta de gente: com o seu preço, no seu tom e sem inventar nada.</p>
-        <div class="compara">
-          <div class="vidro lado chat"><h3>Chatbot de menu</h3>
-            <ul><li>"Digite 1 para preços, 2 para horários"</li><li>Não entende áudio, foto nem erro de digitação</li><li>Esquece o que a pessoa disse duas mensagens atrás</li><li>Responde igual para todo mundo</li><li>Travou, o cliente vai embora</li></ul></div>
-          <div class="vidro lado agente"><h3>Agente Ti Artes</h3>
-            <ul><li>Entende o que a pessoa escreve, do jeito que ela escreve</li><li>Ouve o áudio e olha a foto</li><li>Lembra o que já foi dito na conversa</li><li>Fala no tom que você escolheu e no idioma do cliente</li><li>O que não sabe, anota e passa para você</li></ul></div>
-        </div>
-        <div class="mini-fio humano-fio vidro" aria-label="Exemplo de conversa com o agente de atendimento">
-          <p class="nota-ex">exemplo de conversa</p>
-          <p class="b ela">oi vcs tem aquele bolo de pote de ninho?? qro 10 pra sabado de manha</p>
-          <p class="b robo">Oi! Temos, sim: o de ninho sai R$ 12 cada, então os 10 ficam R$ 120. Sábado de manhã dá certinho. Anoto no seu nome para a Ana confirmar?</p>
-          <p class="b ela">(áudio de 12 segundos)</p>
-          <p class="b robo">Combinado, Júlia: 10 de ninho e, como você pediu no áudio, mais 2 de chocolate. Ficou anotado para sábado às 9h, e a Ana te confirma.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- 4b. exemplos: os três jeitos de usar (15/11, pedido dele: "a veterinária, a pousada, a ceramista") -->
   <!-- 3c. o Sol serve para qualquer negócio (16/11, pedido dele: "mostrar que o Sol é um atendimento que serve pra hotel,
@@ -573,7 +552,7 @@ html[data-v] { --d3-g2: 255, 138, 61; }
       <div class="largo secao-titulo">
         <p class="rotulo">Para o seu negócio</p>
         <h2 style="margin-top:12px">O Sol atende <em>qualquer negócio.</em></h2>
-        <p>Ele aprende o que você vende, os seus preços e as suas regras, e responde do seu jeito. Escolha o seu ramo e veja uma conversa de exemplo:</p>
+        <p>Ele aprende o que você vende e responde do seu jeito. Escolha o seu ramo:</p>
         <div class="ramos" role="tablist" aria-label="Escolha o seu ramo"><button type="button" role="tab" id="ramo-pousada" aria-controls="painel-pousada" aria-selected="true" data-ramo="pousada">Hotel e pousada</button><button type="button" role="tab" id="ramo-clinica" aria-controls="painel-clinica" aria-selected="false" data-ramo="clinica">Clínica e estética</button><button type="button" role="tab" id="ramo-dentista" aria-controls="painel-dentista" aria-selected="false" data-ramo="dentista">Dentista</button><button type="button" role="tab" id="ramo-salao" aria-controls="painel-salao" aria-selected="false" data-ramo="salao">Salão e barbearia</button><button type="button" role="tab" id="ramo-imobiliaria" aria-controls="painel-imobiliaria" aria-selected="false" data-ramo="imobiliaria">Imobiliária e corretor</button><button type="button" role="tab" id="ramo-confeitaria" aria-controls="painel-confeitaria" aria-selected="false" data-ramo="confeitaria">Restaurante e confeitaria</button><button type="button" role="tab" id="ramo-academia" aria-controls="painel-academia" aria-selected="false" data-ramo="academia">Academia e estúdio</button><button type="button" role="tab" id="ramo-loja" aria-controls="painel-loja" aria-selected="false" data-ramo="loja">Loja e moda</button></div>
         <div class="ramo-palco">
           <div class="ramo-painel vidro" role="tabpanel" id="painel-pousada" aria-labelledby="ramo-pousada">
@@ -646,146 +625,8 @@ html[data-v] { --d3-g2: 255, 138, 61; }
     </div>
   </section>
 
-  <section class="ato" id="exemplos" data-cena="exemplos">
-    <div class="miolo">
-      <div class="largo secao-titulo">
-        <p class="rotulo">Exemplos · três jeitos de usar</p>
-        <h2 style="margin-top:12px">Atendimento, secretária ou os dois. <em>Você escolhe.</em></h2>
-        <p>Só a secretária é o plano Secretária. Nos planos com atendimento, você liga ou desliga a Dora no painel quando quiser. Veja como fica o dia de quem usa:</p>
-        <div class="jeitos">
-          <article class="jeito vidro">
-            <p class="tipo sol">Só atendimento</p>
-            <h3>Uma pousada</h3>
-            <p class="antes"><b>O problema:</b> pergunta de preço e de data livre chegando de madrugada, e reserva que vai para outro lugar porque ninguém respondeu a tempo.</p>
-            <ul><li>Responde preço, datas e o que está incluso, no idioma do hóspede</li><li>Anota o pedido de reserva com datas e número de pessoas</li><li>Passa para você o que pede decisão: desconto, grupo grande, pet</li></ul>
-            <div class="mini-fio" aria-label="Exemplo de conversa"><p class="b ela">Tem quarto para casal de 12 a 14 de dezembro?</p><p class="b robo">Tem, sim! A suíte com vista sai R$ 380 a diária, com café. Anotei 12 a 14/12 para dois, e a recepção confirma cedo. Qual é o seu nome?</p></div>
-          </article>
-          <article class="jeito vidro">
-            <p class="tipo otto">Só secretária</p>
-            <h3>Uma ceramista</h3>
-            <p class="antes"><b>O problema:</b> encomenda anotada em papel, queima do forno guardada de cabeça e feira esquecida.</p>
-            <ul><li>Marca queima, entrega e feira na agenda, que vai para o Google Agenda</li><li>Anota encomenda por áudio, com a mão no barro</li><li>Diz o que tem para hoje e quem está esperando</li></ul>
-            <div class="mini-fio" aria-label="Exemplo de conversa no WhatsApp da Dora"><p class="b ela">(áudio) anota 6 canecas azuis da Júlia pra sexta, e marca a queima quinta às 8h</p><p class="b otto">Anotei as 6 canecas azuis da Júlia para sex 20/11 e marquei a queima na qui 19/11 às 8h.</p></div>
-          </article>
-          <article class="jeito vidro dois">
-            <p class="tipo ambos">Os dois</p>
-            <h3>Uma clínica veterinária</h3>
-            <p class="antes"><b>O problema:</b> a recepção parando para responder "tem horário pro banho?" no Instagram e no WhatsApp, no meio da consulta.</p>
-            <ul><li>O atendimento responde banho e tosa, vacinas e endereço, e anota os pedidos de horário</li><li>A veterinária confirma pela Dora, no WhatsApp, numa mensagem</li><li>Retornos e lembretes ficam na agenda dela</li></ul>
-            <div class="mini-fio" aria-label="Exemplo de conversa"><p class="b ela">Dora, confirma o banho do Thor amanhã às 10h</p><p class="b otto">Confirmado: banho do Thor na sex 20/11 às 10h, na sua agenda.</p></div>
-          </article>
-        </div>
-        <p class="tambem"><b>Também serve para</b> <span>salão de beleza</span><span>confeitaria</span><span>estúdio de tatuagem</span><span>personal trainer</span><span>imobiliária</span><span>guia de turismo</span><span>fotógrafo</span><span>loja de roupa</span></p>
-      </div>
-    </div>
-  </section>
 
-  <!-- 4b2. o plano Secretária serve para qualquer pessoa (15/11, pedido dele: "qualquer cidadão pra se organizar, qualquer área") -->
-  <section class="ato" id="todos" data-cena="todos">
-    <div class="miolo">
-      <div class="largo secao-titulo">
-        <p class="rotulo">Plano Secretária · R$ 99 por mês</p>
-        <h2 style="margin-top:12px">Não tem empresa? <em>A Dora organiza a sua vida também.</em></h2>
-        <p>A Dora é a sua secretária: marca, anota, guarda e avisa você. Você fala com ela no WhatsApp que já usa, por texto, áudio ou foto, e tudo cai num app só seu, no celular e no notebook. Serve para qualquer área.</p>
-        <ul class="dores">
-          <li><b>Compromisso guardado de cabeça</b> que você só lembra quando já passou.</li>
-          <li><b>Conversa com você mesmo no WhatsApp</b>, cheia de recado que ninguém acha depois.</li>
-          <li><b>Comprovante e nota fiscal</b> perdidos no meio das fotos da galeria.</li>
-        </ul>
-        <div class="jeitos todos">
-          <article class="jeito vidro"><p class="tipo otto">Professor particular</p><h3>As aulas e quem pagou</h3>
-            <p class="antes"><b>Antes:</b> aulas espalhadas pela semana e o pagamento do mês anotado num caderno.</p>
-            <div class="mini-fio"><p class="b ela">(áudio) marca a aula do Pedro terça às 16h e anota que a mãe dele pagou novembro</p><p class="b otto">Marquei a aula do Pedro na ter 17/11 às 16h e anotei: novembro pago.</p></div></article>
-          <article class="jeito vidro"><p class="tipo otto">Eletricista ou diarista</p><h3>O serviço de amanhã</h3>
-            <p class="antes"><b>Antes:</b> serviço combinado por telefone, com a mão ocupada, e o endereço esquecido no dia seguinte.</p>
-            <div class="mini-fio"><p class="b ela">(áudio) amanhã 8h troca do chuveiro na casa da dona Lúcia, rua das Flores 120</p><p class="b otto">Marquei: seg 16/11 às 8h, troca do chuveiro, dona Lúcia, Rua das Flores, 120.</p></div></article>
-          <article class="jeito vidro"><p class="tipo otto">Advogada ou corretor</p><h3>Prazos e documentos</h3>
-            <p class="antes"><b>Antes:</b> prazo, visita e documento de cliente em três lugares diferentes.</p>
-            <div class="mini-fio"><p class="b ela">(foto) guarda esse contrato do Sr. Paulo</p><p class="b otto">Guardei no seu Google Drive, na pasta Contratos, como "Contrato do Sr. Paulo".</p></div></article>
-          <article class="jeito vidro"><p class="tipo otto">Mãe e pai</p><h3>A casa e as crianças</h3>
-            <p class="antes"><b>Antes:</b> pediatra, reunião da escola e conta de luz, tudo na cabeça.</p>
-            <div class="mini-fio"><p class="b ela">marca a vacina da Lia dia 25 às 9h e anota pagar a luz até sexta</p><p class="b otto">Marquei a vacina da Lia na qua 25/11 às 9h e anotei: pagar a luz até sex 20/11.</p></div></article>
-          <article class="jeito vidro"><p class="tipo otto">Estudante</p><h3>A semana inteira</h3>
-            <p class="antes"><b>Antes:</b> prova, trabalho em grupo e estágio no mesmo semestre.</p>
-            <div class="mini-fio"><p class="b ela">o que eu tenho essa semana?</p><p class="b otto">Seg 16/11: estágio às 14h. Qua 18/11: entrega do trabalho de Química. Sex 20/11: prova de Cálculo às 10h.</p></div></article>
-          <article class="jeito vidro"><p class="tipo otto">Músico</p><h3>Shows e ensaios</h3>
-            <p class="antes"><b>Antes:</b> ensaio, show e cachê a receber espalhados pelo direct.</p>
-            <div class="mini-fio"><p class="b ela">(áudio) show sábado 21h no Bar do Zé, cachê 400, e ensaio quinta 19h</p><p class="b otto">Marquei o show no sáb 21/11 às 21h, no Bar do Zé (cachê R$ 400), e o ensaio na qui 19/11 às 19h.</p></div></article>
-        </div>
-        <p class="tambem"><b>Também serve para</b> <span>personal trainer</span><span>manicure</span><span>motorista de aplicativo</span><span>pedreiro</span><span>terapeuta</span><span>vendedora autônoma</span><span>fotógrafo</span></p>
-        <div class="acoes acoes-todos">
-          <a class="bt" href="entrar.html?criar=1&amp;plano=otto">Testar a Dora grátis <span aria-hidden="true">→</span></a>
-          <a class="bt fraco" href="#dora">Ver tudo o que ela faz</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 4c. o app de gestão vem junto (15/11, pedido dele: "mostrar fotos do aplicativo de organização interna") -->
-  <!-- 4b3. a Dora é um número no WhatsApp (15/11 à noite, pedido dele: "deixar claro que a secretária é uma linha no whats e mostrar tudo o que ela faz") -->
-  <section class="ato" id="dora" data-cena="dora">
-    <div class="miolo">
-      <div class="largo secao-titulo">
-        <p class="rotulo">A Dora, a sua secretária</p>
-        <h2 style="margin-top:12px">A Dora é um número <em>no seu WhatsApp.</em></h2>
-        <p>Não é um app novo para baixar. É um contato no WhatsApp: o número da secretária da Ti Artes, o mesmo para todos os assinantes, e cada um só vê o que é seu. Você conversa com ela como conversa com uma pessoa, por texto, áudio ou foto.</p>
-        <ol class="passos tres">
-          <li class="vidro"><b>Salve o número</b><p>O número da Dora aparece no seu painel. Salve como "Dora" nos seus contatos.</p></li>
-          <li class="vidro"><b>Toque em "Falar com a Dora"</b><p>O WhatsApp abre com um código de 6 números já escrito. É só enviar.</p></li>
-          <li class="vidro"><b>Pronto</b><p>Ela reconhece você pelo seu número e só enxerga o seu negócio. Sem chip novo e sem outra conta.</p></li>
-        </ol>
-        <h3 class="sub-dora">Tudo o que ela faz</h3>
-        <ul class="faz-dora">
-          <li class="vidro"><b>Bom dia com o seu dia</b><span>Toda manhã, no horário que você escolher, ela manda o que você tem: compromissos, contas que vencem e quem está esperando.</span></li>
-          <li class="vidro"><b>Avisa antes do compromisso</b><span>1 hora antes, ou o tempo que você preferir: "Lembrete: Aula do Pedro, hoje às 16h."</span></li>
-          <li class="vidro"><b>Lembra as contas</b><span>"a luz vence dia 10, R$ 180": ela lembra no dia anterior e no dia.</span></li>
-          <li class="vidro"><b>Deixa a mensagem pronta para o seu cliente</b><span>"cobra a mensalidade da Dona Lúcia": ela escreve, você toca no link e envia do seu WhatsApp.</span></li>
-          <li class="vidro"><b>Marca compromissos</b><span>"marca a Ana sexta às 15h"</span></li>
-          <li class="vidro"><b>Muda e desmarca</b><span>"passa a Ana para as 16h". Para apagar, ela pede um "sim" antes.</span></li>
-          <li class="vidro"><b>Anota e risca lembretes</b><span>"anota: comprar papel" e, depois, "já comprei o papel"</span></li>
-          <li class="vidro"><b>Diz o seu dia</b><span>"o que eu tenho hoje?", "e amanhã?", "o que tem na semana?"</span></li>
-          <li class="vidro"><b>Mostra quem está esperando</b><span>Os pedidos de horário e os recados que o agente de atendimento anotou dos seus clientes.</span></li>
-          <li class="vidro"><b>Confirma horários pedidos</b><span>"confirmei com a Marina, pode marcar" vira compromisso na agenda.</span></li>
-          <li class="vidro"><b>Guarda os seus papéis</b><span>Mande a foto do comprovante ou o PDF da nota e diga "guarda": ela lê, dá um nome que diz o que é e põe na pasta certa do seu Google Drive.</span></li>
-          <li class="vidro"><b>Acha o que foi guardado</b><span>"cadê o comprovante da papelaria?"</span></li>
-          <li class="vidro"><b>Entende áudio, foto e PDF</b><span>Fale com a mão ocupada. Mande a foto de uma agenda de papel e ela passa a limpo.</span></li>
-          <li class="vidro"><b>Tudo cai no app</b><span>O que ela marca aparece na hora no seu app, no celular e no computador.</span></li>
-        </ul>
-        <p class="ainda-nao"><b>O que ela não faz:</b> conversar com os seus clientes sozinha e cobrar de verdade (gerar Pix ou boleto). Para os clientes, ela deixa a mensagem pronta e quem envia é você. Com os clientes, quem conversa é o agente de atendimento, nos planos com Instagram ou WhatsApp. Os avisos você muda ou desliga quando quiser, pedindo a ela ou no painel.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="ato" id="app" data-cena="app">
-    <div class="miolo">
-      <div class="largo secao-titulo">
-        <p class="rotulo">Incluso na assinatura</p>
-        <h2 style="margin-top:12px">Você assina o agente. O CRM e a agenda <em>vêm junto.</em></h2>
-        <p>Em todos os planos, inclusive no Secretária. Cada pessoa que escreve vira uma ficha sozinha, e tudo o que os agentes fazem cai num app só seu, no celular e no computador. Sem planilha, sem caderno, sem caçar conversa antiga no direct.</p>
-        <div class="app-vitrine">
-          <div class="app-abas" role="tablist" aria-label="Telas do app">
-            <button type="button" role="tab" aria-selected="true" data-tela="inicio">Início</button>
-            <button type="button" role="tab" aria-selected="false" data-tela="clientes">Clientes (CRM)</button>
-            <button type="button" role="tab" aria-selected="false" data-tela="agenda">Agenda</button>
-            <button type="button" role="tab" aria-selected="false" data-tela="arquivos">Arquivos</button>
-          </div>
-          <figure class="app-telas">
-            <img class="app-pc" id="tela-pc" src="telas/pc-inicio.jpg" alt="O app no computador: a tela de início com o dia de hoje e os últimos pedidos" width="1280" height="860" loading="lazy" decoding="async">
-            <img class="app-cel" id="tela-cel" src="telas/cel-inicio.jpg" alt="O app no celular" width="390" height="844" loading="lazy" decoding="async">
-            <figcaption>Telas de verdade do app, com dados de exemplo.</figcaption>
-          </figure>
-        </div>
-        <div class="app-recursos">
-          <div class="vidro"><b>Agenda que se enche sozinha</b><p>Os horários que os clientes pedem chegam para você confirmar com um toque. E tudo aparece no seu Google Agenda.</p></div>
-          <div class="vidro"><b>CRM que se preenche sozinho</b><p>Cada pessoa que escreve vira uma ficha, com o contato, o que pediu e em que pé está: novo, conversando, fechado ou perdido. Você arrasta no funil e vê quem precisa de você.</p></div>
-          <div class="vidro"><b>Próximo passo na agenda</b><p>Marcou "ligar para a Marina sexta" na ficha? Vai para a agenda, e a Dora lembra você. Cada ficha mostra os pedidos e os compromissos com aquela pessoa.</p></div>
-          <div class="vidro drive"><b>Arquivos no seu Google Drive</b><p>Mande a nota fiscal ou o comprovante e diga "guarda": ela lê, dá um nome que diz o que é e põe na pasta certa. E a planilha dos seus clientes fica lá também, como cópia de segurança.</p>
-            <ul class="arvore" aria-label="Exemplo de pastas no Drive"><li>Agentes Ti Artes · seu negócio<ul><li>Clientes (planilha)</li><li>Notas fiscais</li><li>Comprovantes</li><li>Contratos</li></ul></li></ul></div>
-          <div class="vidro"><b>Notas por áudio</b><p>Fale com a Dora como fala com uma pessoa. Ela anota, marca e, de manhã, manda o que você tem hoje.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- 4. como funciona -->
   <section class="ato" id="como" data-cena="como">
@@ -870,36 +711,6 @@ html[data-v] { --d3-g2: 255, 138, 61; }
     </div>
   </section>
 
-  <!-- 6. a conta às claras -->
-  <section class="ato" data-cena="conta">
-    <div class="miolo">
-      <div class="largo secao-titulo">
-        <p class="rotulo">A conta, às claras</p>
-        <h2 style="margin-top:12px">O que a mensalidade paga, e o que fica com a Meta</h2>
-        <div class="cobre">
-          <div class="vidro">
-            <h3>Está na mensalidade</h3>
-            <div class="item"><i>IA</i><div><b>A inteligência artificial</b><p>Cada resposta gasta IA. Esse custo é nosso, até o limite do seu plano.</p></div></div>
-            <div class="item"><i>24h</i><div><b>Hospedagem</b><p>O agente fica ligado o dia inteiro, nos nossos servidores. Você não instala nada.</p></div></div>
-            <div class="item"><i>◎</i><div><b>A guarda do seu agente</b><p>O que você ensinou fica guardado e é só seu. Nenhum outro cliente enxerga.</p></div></div>
-            <div class="item"><i>?</i><div><b>Suporte</b><p>Gente da Ti Artes para ajudar quando você precisar.</p></div></div>
-          </div>
-          <div class="vidro meta">
-            <h3>WhatsApp: quem paga a Meta</h3>
-            <p><b>Na linha nova</b> que a Ti Artes liga para você, a linha e as mensagens da Meta das respostas do agente estão na mensalidade, até o limite do plano. <b>No número que você já usa</b>, quem cobra as mensagens é a Meta, direto da conta Meta da sua empresa, no seu cartão, pela tabela abaixo.</p>
-            <div class="tabela">
-              <div><span>Respostas do agente, por número, por mês</span><span>1.000 grátis</span></div>
-              <div><span>Da 1.001ª em diante</span><span>~R$ 0,035 cada</span></div>
-              <div><span>Lembrete que você manda (modelo aprovado)</span><span>~R$ 0,035 cada</span></div>
-              <div><span>Promoção que você manda (modelo aprovado)</span><span>~R$ 0,32 cada</span></div>
-              <div><span>Instagram</span><span>sem custo da Meta</span></div>
-            </div>
-            <p class="rodape">Mensagem que começa do lado do negócio, como promoção ou lembrete de horário, a Meta cobra à parte: 100 lembretes saem por cerca de R$ 3,50 e 100 promoções por cerca de R$ 32, fora da mensalidade. Os agentes não mandam esse tipo de mensagem para os seus clientes: com eles, só respondem quem escreveu. Tabela da Meta para o Brasil desde 01/10/2026; cada foto que o agente manda conta como uma mensagem.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- 7. regras e perguntas -->
   <section class="ato" id="perguntas" data-cena="perguntas">
@@ -913,19 +724,15 @@ html[data-v] { --d3-g2: 255, 138, 61; }
           <div class="vidro"><b>Passou do limite, não para</b><p>Ele continua respondendo. A gente avisa quando chegar a 80% e a 100% do plano.</p></div>
         </div>
         <div class="perguntas">
+          <details class="vidro"><summary>O que a mensalidade inclui?</summary><p>A inteligência artificial (até o limite do plano), o agente ligado 24 horas nos nossos servidores, o CRM, a agenda e o app no celular e no computador, e suporte de gente da Ti Artes. Você não instala nada.</p></details>
           <details class="vidro"><summary>Tem CRM?</summary><p>Tem, em todos os planos. Cada pessoa que fala com o agente vira uma ficha sozinha, com o contato, o que pediu e em que pé está (novo, conversando, fechado ou perdido). Você move no funil, anota, marca o próximo passo (que vai para a agenda) e baixa tudo numa planilha. Com o Google Drive ligado, a planilha dos clientes fica lá também, como cópia de segurança. Dá até para pedir à Dora: "fechei com a Marina".</p></details>
           <details class="vidro"><summary>É um chatbot?</summary><p>Não. Chatbot é menu de botão ("digite 1 para preços") e resposta pronta. Aqui é um agente de inteligência artificial que conversa como gente: entende o que o cliente escreve do jeito dele, com erro de digitação, gíria, áudio e foto, lembra o que já foi dito e responde no tom que você escolheu. O que ele não sabe, não inventa: anota e passa para você.</p></details>
           <details class="vidro"><summary>Não tenho empresa. Serve para mim?</summary><p>Serve. O plano Secretária, de R$ 99 por mês, é só a Dora e o app: você manda áudio ou texto no WhatsApp e ela marca a agenda, anota e guarda os seus documentos no seu Google Drive. Professor, eletricista, estudante, mãe e pai, músico: qualquer pessoa que quer parar de guardar tudo de cabeça.</p></details>
           <details class="vidro"><summary>Preciso de conta profissional no Instagram?</summary><p>Sim, de Empresa ou de Criador. A troca é gratuita e leva dois minutos, nas configurações do próprio Instagram.</p></details>
           <details class="vidro"><summary>Como é o teste grátis?</summary><p>Você cria a conta e alimenta o agente com o que já tem: o cardápio ou a tabela de preços em PDF, fotos, prints de conversas com clientes, o link do seu site ou o seu próprio Instagram. Ele lê tudo sozinho e aprende os seus preços, as regras e o seu jeito de falar. O que faltar, você conta no chat. Depois são 4 horas para testar e, com o Instagram conectado, ver ele respondendo os seus clientes de verdade. Sem cartão. Acabou o tempo, ele pausa e tudo fica guardado por 7 dias para você assinar.</p></details>
-          <details class="vidro"><summary>Como eu falo com a Dora?</summary><p>Pelo WhatsApp. A Dora é um número da Ti Artes, o mesmo para todos os assinantes: salve nos seus contatos, toque em "Falar com a Dora" no painel e o WhatsApp abre com um código já escrito. Envie, e ela passa a reconhecer você pelo seu número. Você não precisa de outra conta nem de outro chip. Ela só conversa com você e só vê o seu negócio.</p></details>
-          <details class="vidro"><summary>A Dora me avisa sozinha?</summary><p>Avisa. Toda manhã, no horário que você escolher, ela manda o seu dia: compromissos, contas que vencem e quem está esperando. Também avisa antes de cada compromisso com hora (1 hora antes, ou o tempo que você preferir) e lembra as contas no dia anterior e no dia. Para mudar ou desligar, é só pedir a ela ou usar o painel. Com os seus clientes ela não conversa sozinha: deixa a mensagem pronta, e quem envia é você.</p></details>
           <details class="vidro"><summary>O atendimento no WhatsApp usa o meu número?</summary><p>Pode usar. Com uma linha nova, que a Ti Artes liga só para o seu atendimento, já funciona hoje, e as mensagens da Meta estão na mensalidade. No número que você já usa no WhatsApp Business, entra assim que a Meta liberar a conexão para todos, com previsão para o começo de dezembro; aí as mensagens são cobradas pela Meta na conta da sua empresa, e você continua usando o WhatsApp no celular normalmente.</p></details>
-          <details class="vidro"><summary>O app de gestão é pago à parte?</summary><p>Não. Ele vem junto com a assinatura, sem pagar nada a mais: agenda, pedidos, notas e os arquivos que o agente guarda no seu Google Drive. No teste grátis você já usa tudo. Se não assinar, a conta fica guardada 7 dias e depois é apagada; o que já foi para o seu Google Drive continua lá, porque é seu.</p></details>
           <details class="vidro"><summary>O agente pode inventar um preço?</summary><p>Não. Ele só fala o que você ensinou. Quando não sabe, anota o pedido e passa para você.</p></details>
-          <details class="vidro"><summary>E o WhatsApp que eu já uso no celular?</summary><p>Continua funcionando. O agente entra junto com o WhatsApp Business do seu celular: o que você digitar ali, ele vê e se cala naquela conversa.</p></details>
           <details class="vidro"><summary>Como eu cancelo?</summary><p>No painel, em Plano. O agente segue ligado até o fim do mês que você já pagou, e depois para. Sem multa e sem fidelidade. Na primeira assinatura, você tem 7 dias para desistir e receber o dinheiro de volta.</p></details>
-          <details class="vidro"><summary>Quem guarda as conversas?</summary><p>Ficam guardadas por até 4 dias, para o agente lembrar do que foi dito, e depois são apagadas. Se a pessoa escrever "apagar", tudo some na hora. Os detalhes estão na <a href="privacidade.html">política de privacidade</a>.</p></details>
           <details class="vidro"><summary>Quem é a Ti Artes?</summary><p>Um estúdio de Curitiba que faz agentes de atendimento com IA e apps para pequenos negócios: guias de turismo, imobiliárias, confeitarias e pousadas. A Ti Artes é empresa verificada na Meta, e a conexão é sempre pelo login oficial da Meta.</p></details>
         </div>
       </div>
@@ -936,7 +743,7 @@ html[data-v] { --d3-g2: 255, 138, 61; }
   <section class="ato final" data-cena="final">
     <div class="miolo">
       <h2>A próxima mensagem pode ser <em>uma venda.</em></h2>
-      <p>Monte o seu agente em 2 minutos, sem cartão. Mande o que você já tem (PDF, fotos, prints, o site), escolha o jeito dele falar e veja ele respondendo os seus clientes. São 4 horas grátis para experimentar, com agenda e notas no mesmo painel.</p>
+      <p>Crie a conta, mande o que você já tem (tabela de preços, fotos, o site) e veja o Sol respondendo como alguém da casa. 4 horas grátis, sem cartão.</p>
       <div class="acoes" style="justify-content:center">
         <a class="bt" href="entrar.html?criar=1">Testar grátis agora <span aria-hidden="true">→</span></a>
         <a class="bt fraco" href="entrar.html?entrar=1">Já tenho conta</a>
