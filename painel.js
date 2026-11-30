@@ -1872,14 +1872,29 @@
     }
     const formatos = MKT_FORMATOS.map((f) => `<button type="button" class="per mkt-fmt" data-fmt="${f.id}" aria-pressed="${f.id === MKT_FORMATO}"><b>${esc(f.nome)}</b><span class="dica">${esc(f.dica)} · ${creditos(C[f.id] || 0)}</span></button>`).join('');
     alvo.innerHTML = `<section class="aba">${topo}${cabeca}
+      <section class="cartao estudio" id="est" aria-label="Estúdio de criação">
+        <div class="mkt-topo"><h2>${ic('camera')} Estúdio de criação</h2><span class="selo ${r.casa || (sd.restante || 0) > 0 ? 'ok' : 'atencao'}">${esc(saldoTxt)}</span></div>
+        <p class="dica">Peça como pediria a um designer: “flyer da promoção de Natal com a foto da vitrine”, “carrossel explicando como funciona”, “agora em story”. Anexe fotos do produto, do lugar ou do logo. A arte nasce do zero, com o que o ${esc(NOME())} sabe do seu negócio. Cada criação usa ${creditos(3)}.</p>
+        <div class="est-msgs" id="est-msgs" role="log" aria-live="polite"></div>
+        <div class="est-guardadas" id="est-guardadas" hidden></div>
+        <div class="est-anexos" id="est-anexos"></div>
+        <form class="est-escrever" id="est-f">
+          <label class="est-clipe" title="Anexar fotos" aria-label="Anexar fotos">${ic('foto')}<input type="file" id="est-arq" accept="image/*" multiple hidden></label>
+          <textarea id="est-txt" rows="2" maxlength="2000" placeholder="O que você quer criar?" aria-label="O que você quer criar"></textarea>
+          <button class="bt" id="est-env" type="submit">Criar</button>
+        </form>
+        <p id="est-erro" class="aviso erro" hidden></p>
+        <div class="est-acoes"><button class="lnk" type="button" id="est-fotos">Usar uma foto guardada</button><button class="lnk" type="button" id="est-nova">Começar outra criação</button></div>
+      </section>
+      <details class="mkt-rapido"><summary>Criação rápida (um toque, sem conversa)</summary>
       <form class="cartao compor mkt-criar" id="mk-form">
-        <div class="mkt-topo"><h2>${ic('mais')} Criar</h2><span class="selo ${r.casa || (sd.restante || 0) > 0 ? 'ok' : 'atencao'}">${esc(saldoTxt)}</span></div>
+        <div class="mkt-topo"><h2>${ic('mais')} Criar</h2></div>
         <label class="campo">O que você quer postar?<textarea id="mk-pedido" rows="3" maxlength="600" placeholder="Ex.: o bolo de pote de morango que voltou, só esta semana. Ou deixe em branco e o agente escolhe o assunto.">${esc(MKT_PEDIDO)}</textarea></label>
         <div class="pers mkt-fmts" role="group" aria-label="Formato">${formatos}</div>
         <p id="mk-erro" class="aviso erro" hidden></p>
         <div class="botoes"><button class="bt" id="mk-criar" type="submit">${ic('mais')} Criar ${esc((MKT_FORMATOS.find((f) => f.id === MKT_FORMATO) || {}).nome || '').toLowerCase()}</button></div>
         <p class="dica">Nada é postado sozinho: você vê a peça, baixa a arte e copia a legenda. Se der erro, os créditos voltam.</p>
-      </form>
+      </form></details>
       <div class="mkt-extras">
         <div class="cartao leve"><h2>${ic('agenda')} Plano do mês</h2><p class="dica">12 publicações, 3 por semana, com o gancho de cada uma. ${creditos(C.calendario || 0)}.</p>
           <div><button class="bt pequeno fraco" type="button" data-mk-extra="calendario">Montar o plano</button></div></div>
@@ -1910,8 +1925,114 @@
     $('mk-form').onsubmit = (e) => { e.preventDefault(); cria(MKT_FORMATO, $('mk-criar')); };
     alvo.querySelectorAll('[data-mk-extra]').forEach((b) => b.onclick = () => cria(b.dataset.mkExtra, b));
     ligaPecas(alvo);
+    ligaEstudio(alvo, r);
   }
-  const fmtNome = { post: 'Post', carrossel: 'Carrossel', story: 'Story', legenda: 'Legendas', calendario: 'Plano do mês', relatorio: 'Relatório do mês' };
+
+  /* ---------- 30/11: O ESTÚDIO DE CRIAÇÃO (servidor robo/estudio.ts). A IA escreve a peça como uma página; o navegador
+     a fotografa num quadro isolado (sem acesso ao painel), a IA olha a foto e corrige, e a imagem fica nas peças. ---------- */
+  const HTML2IMG = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js';
+  /* as fotos entram na peça já embutidas (o quadro isolado não busca nada sozinho, só as letras do Google Fonts) */
+  const viraDado = (u) => fetch(u).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('foto ' + r.status)))).then((b) => new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }));
+  async function embuteFotos(html) {
+    const urls = [...new Set([...html.matchAll(/(?:src=["']|url\(["']?)(https?:\/\/[^"')\s]+)/g)].map((m) => m[1]).filter((u) => !/fonts\.(googleapis|gstatic)\.com/.test(u)))];
+    const dados = await Promise.all(urls.map((u) => viraDado(u).catch(() => null)));
+    urls.forEach((u, i) => { if (dados[i]) html = html.split(u).join(dados[i]); });
+    return html;
+  }
+  async function fotografa(html, w, h) {
+    html = await embuteFotos(html);
+    return new Promise((ok, falha) => {
+      const id = 'f' + Math.random().toString(36).slice(2);
+      const q = document.createElement('iframe');
+      q.setAttribute('sandbox', 'allow-scripts');
+      q.setAttribute('aria-hidden', 'true');
+      q.style.cssText = `position:fixed;left:-${w + 200}px;top:0;width:${w}px;height:${h}px;border:0;opacity:0;pointer-events:none`;
+      const tira = `<script src="${HTML2IMG}"><\/script><script>(async()=>{try{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));await new Promise(r=>setTimeout(r,400));const d=await htmlToImage.toJpeg(document.documentElement,{width:${w},height:${h},quality:.93,pixelRatio:1,cacheBust:true});parent.postMessage({fotoId:'${id}',d},'*')}catch(e){parent.postMessage({fotoId:'${id}',erro:String(e&&e.message||e)},'*')}})()<\/script>`;
+      const doc = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, tira + '</body>') : html + tira;
+      let t;
+      const fim = (ev) => { if (!ev.data || ev.data.fotoId !== id) return; window.removeEventListener('message', fim); clearTimeout(t); q.remove(); ev.data.d ? ok(ev.data.d) : falha(new Error(ev.data.erro || 'não fotografou')); };
+      window.addEventListener('message', fim);
+      t = setTimeout(() => { window.removeEventListener('message', fim); q.remove(); falha(new Error('demorou demais')); }, 60000);
+      q.srcdoc = doc; document.body.appendChild(q);
+    });
+  }
+  /* a foto do celular entra menor (até 1600 px, JPEG): sobe rápido e a IA enxerga do mesmo jeito */
+  const reduz = (arq) => new Promise((ok, falha) => {
+    const img = new Image(), url = URL.createObjectURL(arq);
+    img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', .88)); };
+    img.onerror = () => { URL.revokeObjectURL(url); falha(new Error('foto')); };
+    img.src = url;
+  });
+  let EST_ANEXOS = [];   /* [{ url, previa }] já guardadas no servidor */
+  function ligaEstudio(alvo, r) {
+    const msgs = $('est-msgs'), txt = $('est-txt'), env = $('est-env'), anex = $('est-anexos');
+    const erro = (t, comprar) => { const e = $('est-erro'); e.innerHTML = t ? esc(t) + (comprar ? ' <a href="#plano">Carregar créditos</a>' : '') : ''; e.hidden = !t; };
+    const pecasPorId = Object.fromEntries((r.pecas || []).filter((p) => p.tipo === 'estudio').map((p) => [p.id, p]));
+    const rolar = () => { msgs.scrollTop = msgs.scrollHeight; };
+    const balaoEu = (t) => `<div class="est-m eu">${(t.fotos || []).length ? `<div class="est-mini">${t.fotos.map((u) => `<img src="${esc(u)}" alt="foto anexada">`).join('')}</div>` : ''}${t.pedido ? `<p>${esc(t.pedido)}</p>` : ''}</div>`;
+    const resultado = (o) => `<div class="est-m ela"><p>${esc(o.fala || '')}</p>
+      ${(o.imagens || []).length ? `<div class="est-artes ${o.formato === 'story' ? 'em-pe' : ''}">${o.imagens.map((u, i) => `<img src="${esc(u)}" alt="Peça ${i + 1}">`).join('')}</div>
+      ${o.imagens.length > 1 ? `<p class="dica">${o.imagens.length} lâminas · role para o lado</p>` : ''}
+      ${o.legenda ? `<p class="mkt-legenda">${esc(o.legenda)}${(o.hashtags || []).length ? `<span class="mkt-tags">${esc(o.hashtags.join(' '))}</span>` : ''}</p>` : ''}
+      <div class="botoes">${o.legenda ? `<button class="bt pequeno" type="button" data-mk-copia="${esc([o.legenda, (o.hashtags || []).join(' ')].filter(Boolean).join('\n\n'))}">Copiar a legenda</button>` : ''}
+        ${o.imagens.map((u, i) => `<a class="bt pequeno fraco" href="${esc(u)}" download="criacao-${i + 1}.jpg" target="_blank" rel="noopener">${ic('baixar')} ${o.imagens.length > 1 ? 'Lâmina ' + (i + 1) : 'Baixar'}</a>`).join('')}</div>` : ''}</div>`;
+    const ligaCopia = (raiz) => raiz.querySelectorAll('[data-mk-copia]').forEach((b) => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.mkCopia); const t = b.textContent; b.textContent = 'Copiado'; setTimeout(() => (b.textContent = t), 1600); } catch (_) {} });
+    const mostraAnexos = () => {
+      anex.innerHTML = EST_ANEXOS.map((f, i) => `<span class="est-anexo"><img src="${esc(f.previa || f.url)}" alt="foto anexada"><button type="button" class="bt-ic" data-tira="${i}" aria-label="Tirar esta foto">${svg('x')}</button></span>`).join('');
+      anex.querySelectorAll('[data-tira]').forEach((b) => b.onclick = () => { EST_ANEXOS.splice(+b.dataset.tira, 1); mostraAnexos(); });
+    };
+    /* o que já foi conversado */
+    api('/marketing/estudio').then((x) => {
+      if (!$('est-msgs')) return;
+      const conv = x.conversa || [];
+      msgs.innerHTML = conv.length ? conv.map((t) => balaoEu(t) + resultado({ ...t, ...(pecasPorId[t.id] || {}) })).join('')
+        : '<div class="est-m ela"><p>Oi! Me diga o que você quer criar e, se tiver, anexe fotos. Eu crio a peça do zero, no jeito da sua marca.</p></div>';
+      ligaCopia(msgs); rolar();
+      const g = $('est-guardadas'); const fotos = x.fotos || [];
+      $('est-fotos').hidden = !fotos.length;
+      $('est-fotos').onclick = () => { g.hidden = !g.hidden; };
+      g.innerHTML = fotos.map((f) => `<button type="button" class="est-guardada" data-url="${esc(f.url)}" aria-label="Usar ${esc(f.nome || 'esta foto')}"><img src="${esc(f.url)}" alt=""></button>`).join('');
+      g.querySelectorAll('[data-url]').forEach((b) => b.onclick = () => { if (!EST_ANEXOS.some((f) => f.url === b.dataset.url)) EST_ANEXOS.push({ url: b.dataset.url }); mostraAnexos(); g.hidden = true; });
+    });
+    mostraAnexos();
+    $('est-arq').onchange = async (e) => {
+      erro('');
+      for (const arq of [...e.target.files].slice(0, 6)) {
+        try { const d = await reduz(arq); const up = await api('/marketing/estudio/foto', { imagem: d, nome: arq.name });
+          if (up.erro) { erro(up.erro); continue; } EST_ANEXOS.push({ url: up.foto.url, previa: d }); mostraAnexos(); } catch (_) { erro('Não consegui ler essa foto.'); }
+      }
+      e.target.value = '';
+    };
+    $('est-nova').onclick = async () => { await api('/marketing/estudio/nova', {}); EST_ANEXOS = []; telaMarketing(alvo, ''); };
+    txt.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('est-f').requestSubmit(); });
+    $('est-f').onsubmit = async (e) => {
+      e.preventDefault(); erro('');
+      const pedido = txt.value.trim(), fotos = EST_ANEXOS.map((f) => f.url);
+      if (!pedido && !fotos.length) { txt.focus(); return; }
+      if (msgs.querySelector('.est-m.ela:only-child')) msgs.innerHTML = '';
+      msgs.insertAdjacentHTML('beforeend', balaoEu({ pedido, fotos }) + '<div class="est-m ela est-andando"><p class="est-passo">Criando a peça… <span class="dica">(cerca de 1 minuto)</span></p></div>');
+      rolar(); env.disabled = true; txt.value = ''; EST_ANEXOS = []; mostraAnexos();
+      const passo = (t) => { const p = msgs.querySelector('.est-andando .est-passo'); if (p) p.innerHTML = t; };
+      const acaba = (html) => { const b = msgs.querySelector('.est-andando'); if (b) b.outerHTML = html; ligaCopia(msgs); rolar(); env.disabled = false; };
+      const x = await api('/marketing/estudio/criar', { texto: pedido, fotos });
+      if (x.erro) { acaba(''); erro(x.erro, x.codigo === 'sem_saldo'); return; }
+      const { w, h } = x.tamanho || { w: 1080, h: 1350 };
+      try {
+        passo('Desenhando…');
+        let imgs = await Promise.all(x.pecas.map((html) => fotografa(html, w, h)));
+        passo('Conferindo a arte…');
+        const rev = await api('/marketing/estudio/revisar', { id: x.id, imagens: imgs });
+        for (const c of (rev.correcoes || [])) { imgs[c.indice] = await fotografa(c.html, w, h); }
+        passo('Guardando…');
+        const gu = await api('/marketing/estudio/guardar', { id: x.id, imagens: imgs });
+        acaba(resultado({ ...x, imagens: gu.peca ? gu.peca.imagens : imgs }));
+      } catch (err) {
+        acaba(''); erro('A peça foi criada, mas o navegador não conseguiu transformar em imagem. Tente de novo; se repetir, me avise.');
+      }
+    };
+  }
+  const fmtNome = { estudio: 'Estúdio de criação', post: 'Post', carrossel: 'Carrossel', story: 'Story', legenda: 'Legendas', calendario: 'Plano do mês', relatorio: 'Relatório do mês' };
   function pecaHtml(p) {
     const quando = new Date(p.criado).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
     const cab = `<div class="mkt-cab"><b>${esc(fmtNome[p.tipo] || p.tipo)}</b><span class="dica">${esc(quando)}${p.pedido ? ' · ' + esc(p.pedido) : ''}</span>

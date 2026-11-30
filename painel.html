@@ -1008,6 +1008,39 @@ body.ficha-aberta { overflow: hidden; }
   background: radial-gradient(circle, color-mix(in srgb, var(--sinal) 22%, transparent), transparent 65%); }
 .estacao footer { align-items: center; }
 .estacao footer .lnk { min-height: 40px; display: inline-flex; align-items: center; }
+
+/* ---------- 30/11: Estúdio de criação ---------- */
+.estudio { gap: 12px; }
+.est-msgs { display: flex; flex-direction: column; gap: 12px; max-height: 70vh; overflow-y: auto; padding: 4px 2px; }
+.est-m { max-width: min(560px, 92%); padding: 12px 14px; border-radius: 18px; display: grid; gap: 10px; line-height: 1.45; }
+.est-m p { margin: 0; }
+.est-m.eu { align-self: flex-end; background: color-mix(in srgb, var(--sinal) 16%, var(--card)); border: 1px solid color-mix(in srgb, var(--sinal) 35%, transparent); border-bottom-right-radius: 6px; }
+.est-m.ela { align-self: flex-start; background: color-mix(in srgb, var(--tinta) 5%, var(--card)); border: 1px solid var(--card-borda); border-bottom-left-radius: 6px; }
+.est-mini { display: flex; gap: 6px; flex-wrap: wrap; }
+.est-mini img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; }
+.est-artes { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 14px; }
+.est-artes img { flex: 0 0 100%; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; scroll-snap-align: start; border-radius: 14px; background: color-mix(in srgb, var(--linha) 40%, transparent); }
+.est-artes.em-pe img { aspect-ratio: 9 / 16; max-height: 640px; object-fit: contain; }
+.est-andando .est-passo { display: flex; align-items: center; gap: 8px; }
+.est-andando .est-passo::before { content: ''; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--sinal); border-right-color: transparent; animation: gira .8s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.est-anexos { display: flex; gap: 8px; flex-wrap: wrap; }
+.est-anexo { position: relative; }
+.est-anexo img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; display: block; }
+.est-anexo .bt-ic { position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; min-height: 0; padding: 0; border-radius: 50%; background: var(--folha); }
+.est-escrever { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.est-escrever textarea { width: 100%; min-height: 52px; max-height: 180px; resize: vertical; padding: 13px 14px; border: 1.5px solid var(--card-borda); border-radius: 16px; font: 400 16px/1.4 var(--sans); background: color-mix(in srgb, var(--folha) 70%, transparent); color: var(--tinta); }
+.est-escrever textarea:focus { border-color: var(--sinal); outline: none; }
+.est-clipe { width: 48px; height: 52px; display: grid; place-items: center; border-radius: 14px; border: 1.5px solid var(--card-borda); cursor: pointer; color: var(--grafite); }
+.est-clipe:hover, .est-clipe:focus-within { border-color: var(--sinal); color: var(--tinta); }
+.est-escrever .bt { min-height: 52px; }
+.est-acoes { display: flex; gap: 6px 16px; flex-wrap: wrap; }
+.est-guardadas { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px; border-radius: 14px; border: 1px dashed var(--card-borda); }
+.est-guardada { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; }
+.est-guardada img { width: 60px; height: 60px; object-fit: cover; border-radius: 10px; display: block; }
+.mkt-rapido { margin-top: 4px; }
+.mkt-rapido > summary { cursor: pointer; font-weight: 700; color: var(--grafite); padding: 10px 2px; min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { .est-andando .est-passo::before { animation: none; } }
 </style>
 </head>
 <body>
