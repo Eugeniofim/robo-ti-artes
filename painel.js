@@ -1872,7 +1872,7 @@
     }
     const formatos = MKT_FORMATOS.map((f) => `<button type="button" class="per mkt-fmt" data-fmt="${f.id}" aria-pressed="${f.id === MKT_FORMATO}"><b>${esc(f.nome)}</b><span class="dica">${esc(f.dica)} · ${creditos(C[f.id] || 0)}</span></button>`).join('');
     alvo.innerHTML = `<section class="aba">${topo}${cabeca}
-      <section class="cartao estudio" id="est" aria-label="Estúdio de criação">
+      ${EU.estudio ? `<section class="cartao estudio" id="est" aria-label="Estúdio de criação">
         <div class="mkt-topo"><h2>${ic('camera')} Estúdio de criação</h2><span class="selo ${r.casa || (sd.restante || 0) > 0 ? 'ok' : 'atencao'}">${esc(saldoTxt)}</span></div>
         <p class="dica">Peça como pediria a um designer: “flyer da promoção de Natal com a foto da vitrine”, “carrossel explicando como funciona”, “agora em story”. Anexe fotos do produto, do lugar ou do logo. A arte nasce do zero, com o que o ${esc(NOME())} sabe do seu negócio. Cada criação usa ${creditos(3)}.</p>
         <div class="est-msgs" id="est-msgs" role="log" aria-live="polite"></div>
@@ -1885,8 +1885,8 @@
         </form>
         <p id="est-erro" class="aviso erro" hidden></p>
         <div class="est-acoes"><button class="lnk" type="button" id="est-fotos">Usar uma foto guardada</button><button class="lnk" type="button" id="est-nova">Começar outra criação</button></div>
-      </section>
-      <details class="mkt-rapido"><summary>Criação rápida (um toque, sem conversa)</summary>
+      </section>` : ''}
+      <details class="mkt-rapido" ${EU.estudio ? '' : 'open'}><summary>Criação rápida (um toque, sem conversa)</summary>
       <form class="cartao compor mkt-criar" id="mk-form">
         <div class="mkt-topo"><h2>${ic('mais')} Criar</h2></div>
         <label class="campo">O que você quer postar?<textarea id="mk-pedido" rows="3" maxlength="600" placeholder="Ex.: o bolo de pote de morango que voltou, só esta semana. Ou deixe em branco e o agente escolhe o assunto.">${esc(MKT_PEDIDO)}</textarea></label>
@@ -1925,7 +1925,7 @@
     $('mk-form').onsubmit = (e) => { e.preventDefault(); cria(MKT_FORMATO, $('mk-criar')); };
     alvo.querySelectorAll('[data-mk-extra]').forEach((b) => b.onclick = () => cria(b.dataset.mkExtra, b));
     ligaPecas(alvo);
-    ligaEstudio(alvo, r);
+    if ($('est')) ligaEstudio(alvo, r);
   }
 
   /* ---------- 30/11: O ESTÚDIO DE CRIAÇÃO (servidor robo/estudio.ts). A IA escreve a peça como uma página; o navegador
