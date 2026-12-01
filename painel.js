@@ -159,7 +159,7 @@
   function montaMenu() {
     const c = cerebroDe();
     MENU = criaMenuVidro($('menu'), {
-      marca: EU.negocio || 'Seu negócio', subtitulo: 'Agentes Ti Artes', logo: 'logo.svg', chave: 'robo-painel-menu', ativo: abaAtual(), noite: true,
+      marca: EU.negocio || 'Seu negócio', subtitulo: 'Estúdio Ti Arts', logo: 'logo.svg', chave: 'robo-painel-menu', ativo: abaAtual(), noite: true,
       usuario: { nome: EU.nome || primeiro((EU.email || '').split('@')[0]) || 'Você', email: EU.email || '' },
       menu: [
         { secao: 'Os agentes', itens: [
@@ -249,7 +249,7 @@
     const aba = abaAtual();
     $('neg').textContent = aba === 'inicio' ? (EU.negocio || 'Seu negócio') : ABAS[aba];
     $('barra-sec').textContent = aba === 'inicio' ? 'Painel' : (EU.negocio || 'Painel');
-    document.title = `${ABAS[aba]} · Agentes Ti Artes`;
+    document.title = `${ABAS[aba]} · Estúdio Ti Arts`;
     const s = $('selo');
     if (EU.robo.ativo) { s.className = 'selo ok robo-estado'; s.textContent = `${NOME()} ligado`; }
     else if (EU.pausado) { s.className = 'selo atencao robo-estado'; s.textContent = 'Pausado'; }
