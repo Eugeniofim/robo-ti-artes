@@ -2011,7 +2011,7 @@
       const pedido = txt.value.trim(), fotos = EST_ANEXOS.map((f) => f.url);
       if (!pedido && !fotos.length) { txt.focus(); return; }
       if (msgs.querySelector('.est-m.ela:only-child')) msgs.innerHTML = '';
-      msgs.insertAdjacentHTML('beforeend', balaoEu({ pedido, fotos }) + '<div class="est-m ela est-andando"><p class="est-passo">Criando a peça… <span class="dica">(cerca de 1 minuto)</span></p></div>');
+      msgs.insertAdjacentHTML('beforeend', balaoEu({ pedido, fotos }) + '<div class="est-m ela est-andando"><p class="est-passo">Pensando a ideia e desenhando… <span class="dica">(de 1 a 3 minutos)</span></p></div>');
       rolar(); env.disabled = true; txt.value = ''; EST_ANEXOS = []; mostraAnexos();
       const passo = (t) => { const p = msgs.querySelector('.est-andando .est-passo'); if (p) p.innerHTML = t; };
       const acaba = (html) => { const b = msgs.querySelector('.est-andando'); if (b) b.outerHTML = html; ligaCopia(msgs); rolar(); env.disabled = false; };
@@ -2021,9 +2021,13 @@
       try {
         passo('Desenhando…');
         let imgs = await Promise.all(x.pecas.map((html) => fotografa(html, w, h)));
-        passo('Conferindo a arte…');
-        const rev = await api('/marketing/estudio/revisar', { id: x.id, imagens: imgs });
-        for (const c of (rev.correcoes || [])) { imgs[c.indice] = await fotografa(c.html, w, h); }
+        /* 03/12: o diretor de arte olha a foto e corrige; se corrigiu, olha de novo (o servidor para em 2 voltas) */
+        for (let volta = 1; volta <= 2; volta++) {
+          passo(volta === 1 ? 'Conferindo a arte…' : 'Conferindo de novo…');
+          const rev = await api('/marketing/estudio/revisar', { id: x.id, imagens: imgs });
+          for (const c of (rev.correcoes || [])) { imgs[c.indice] = await fotografa(c.html, w, h); }
+          if (rev.fim !== false || !(rev.correcoes || []).length) break;
+        }
         passo('Guardando…');
         const gu = await api('/marketing/estudio/guardar', { id: x.id, imagens: imgs });
         acaba(resultado({ ...x, imagens: gu.peca ? gu.peca.imagens : imgs }));
