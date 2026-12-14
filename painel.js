@@ -117,7 +117,7 @@
   /* o balão de cada item do menu: "(D) Dora anota" */
   const dicasDoMenu = () => Object.fromEntries(Object.entries(quemFaz()).map(([k, q]) => [k, q && { html: avatares(q.quem) + `<span>${q.html}</span>`, txt: q.txt }]));
   const ABAS = {
-    inicio: 'Início', cerebro: 'Cérebro', testar: 'Testar', dora: 'Dora', marketing: 'Marketing', lembretes: 'Lembretes', correios: 'Correios', agenda: 'Agenda', clientes: 'Clientes', notas: 'Notas', pedidos: 'Pedidos',
+    inicio: 'Início', cerebro: 'Cérebro', sol: 'Sol', testar: 'Testar', dora: 'Dora', marketing: 'Marketing', lembretes: 'Lembretes', correios: 'Correios', agenda: 'Agenda', clientes: 'Clientes', notas: 'Notas', pedidos: 'Pedidos',
     arquivos: 'Arquivos', conectar: 'Conectar', plano: 'Plano e uso', estudio: 'Estúdio',
   };
   /* nomes antigos de aba (links de volta do Stripe e do Instagram, favoritos) */
@@ -159,13 +159,14 @@
   function montaMenu() {
     const c = cerebroDe();
     MENU = criaMenuVidro($('menu'), {
-      marca: EU.negocio || 'Seu negócio', subtitulo: 'Estúdio Ti Arts', logo: 'logo.svg', chave: 'robo-painel-menu', ativo: abaAtual(), noite: true,
+      marca: EU.negocio || 'Seu negócio', subtitulo: 'Estúdio Ti Arts', logo: 'logo.svg', chave: 'robo-painel-menu', ativo: abaAtual() === 'testar' ? 'sol' : abaAtual(), noite: true,
       usuario: { nome: EU.nome || primeiro((EU.email || '').split('@')[0]) || 'Você', email: EU.email || '' },
       menu: [
         { secao: 'Os agentes', itens: [
           { id: 'inicio', rotulo: 'Início', icone: 'casa', href: '#inicio' },
           { id: 'cerebro', rotulo: 'Cérebro', icone: 'cerebro', href: '#cerebro', ponto: !c.pronto },
-          { id: 'testar', rotulo: 'Testar', icone: 'balao', href: '#testar' },
+          /* 30/11: a aba do Sol (as conversas, como no WhatsApp; o Testar mora dentro dela) */
+          { id: 'sol', rotulo: (ABAS.sol = NOME()), icone: 'balao', href: '#sol' },
           /* 26/11: a Dora no app (some na conta que está no modo só atendimento) */
           ...(EU.modo === 'atendimento' ? [] : [{ id: 'dora', rotulo: ASSIST(), icone: 'fone', href: '#dora' }]),
           { id: 'marketing', rotulo: 'Marketing', icone: 'megafone', href: '#marketing' },
@@ -197,8 +198,8 @@
       aoUsuario: () => { location.hash = 'plano'; fechaGaveta(); },
     });
     /* barra de baixo do celular: 4 atalhos + o menu */
-    /* no celular, o dia a dia: o CRM e a agenda na barra (Cérebro e Testar seguem no Menu) */
-    $('baixo').innerHTML = [['inicio', 'Início', 'casa'], ['clientes', 'Clientes', 'pessoas'], ['agenda', 'Agenda', 'agenda'], ['cerebro', 'Cérebro', 'cerebro']]
+    /* no celular, o dia a dia: as conversas do Sol, o CRM e a agenda na barra (o Cérebro segue no Menu) */
+    $('baixo').innerHTML = [['inicio', 'Início', 'casa'], ['sol', NOME(), 'balao'], ['clientes', 'Clientes', 'pessoas'], ['agenda', 'Agenda', 'agenda']]
       .map(([k, n, i]) => `<a href="#${k}" data-aba="${k}">${svg(i)}<span>${n}</span>${k === 'cerebro' && !c.pronto ? '<i class="ponto" aria-label="falta alimentar"></i>' : ''}</a>`).join('')
       + `<button type="button" id="abre-menu" aria-label="Abrir o menu" aria-expanded="false">${svg('menu')}<span>Menu</span></button>`;
     $('abre-menu').onclick = abreGaveta;
@@ -334,7 +335,7 @@
     const topo = (avisoVolta ? aviso(avisoVolta.tipo, avisoVolta.texto) : '') + (aba !== 'plano' ? avisoMensalidade() + avisoSaldo() : '');
     avisoVolta = null;
     alvo.innerHTML = '';
-    ({ inicio: telaInicio, cerebro: telaCerebro, agenda: telaAgenda, notas: telaNotas, testar: telaTestar, dora: telaDora, conectar: telaConectar,
+    ({ inicio: telaInicio, cerebro: telaCerebro, agenda: telaAgenda, notas: telaNotas, sol: telaSol, testar: (al, tp) => telaSol(al, tp, 'testar'), dora: telaDora, conectar: telaConectar,
       plano: telaPlano, marketing: telaMarketing, pedidos: telaPedidos, clientes: telaClientes, arquivos: telaArquivos, estudio: telaEstudio, lembretes: telaLembretes, correios: telaCorreios }[aba] || telaInicio)(alvo, topo);
     window.scrollTo(0, 0);
     if (aba !== 'lembretes') seloLembretes();
@@ -416,7 +417,7 @@
       { k: 'sol', nome: NOME(), papel: 'atende os clientes', luz: EU.robo.ativo ? 'on' : EU.pausado ? 'pausa' : 'off',
         estado: EU.robo.ativo ? 'atendendo agora' : EU.pausado ? 'pausado' : 'desligado',
         n: cs.atendimento ? cs.atendimento.usadas : null, un: 'respostas no mês', resto: resta(cs.atendimento),
-        acoes: `<a class="lnk" href="#testar">Testar</a>${(EU.em_dia && (EU.robo.ativo || EU.pausado)) ? `<button class="lnk" id="pausar" type="button">${EU.pausado ? 'Religar' : 'Pausar'}</button>` : ''}` },
+        acoes: `<a class="lnk" href="#sol">Conversas</a><a class="lnk" href="#testar">Testar</a>${(EU.em_dia && (EU.robo.ativo || EU.pausado)) ? `<button class="lnk" id="pausar" type="button">${EU.pausado ? 'Religar' : 'Pausar'}</button>` : ''}` },
       { k: 'dora', nome: ASSIST(), papel: 'a sua secretária', luz: ast.ligado ? 'on' : 'off',
         estado: ast.ligado ? 'no seu WhatsApp' : ast.disponivel ? 'falta ligar' : 'chega em breve',
         n: cs.dora && !cs.dora.junta ? cs.dora.usadas : null, un: 'conversas com você', resto: cs.dora && !cs.dora.junta ? resta(cs.dora) : '',
@@ -431,6 +432,7 @@
       <div class="cartao heroi">
         <div class="heroi-txt"><p class="rotulo">${oi}${EU.nome ? ', ' + esc(primeiro(EU.nome)) : ''}</p>
           <h1>${esc(tit)}</h1>
+          <p class="dia-resumo" id="dia-resumo" aria-live="polite"></p>
           <p class="lede">${esc(p.frase)}${!EU.robo.ativo && (EU.robo.falta || []).length ? ` <span class="dica">Falta: ${esc(EU.robo.falta.join(', '))}.</span>` : ''}</p>
           <div class="heroi-acoes"><a class="bt" href="#${p.aba}">${esc(p.bt)} ${svg('seta')}</a>${p.alt ? `<a class="bt fraco" href="#${p.alt.aba}">${esc(p.alt.bt)}</a>` : ''}</div></div>
         <a class="heroi-anel" href="#cerebro" aria-label="Abrir o cérebro do ${esc(NOME())}">${anel(c.nivel, 150)}</a>
@@ -440,41 +442,199 @@
         <div class="caminho-barra" aria-hidden="true"><i style="width:${Math.round(feitos / passos.length * 100)}%"></i></div>
         <ol>${passos.map((x, i) => `<li class="${x.feito ? 'feito' : ''} ${i === agora ? 'agora' : ''}"><a href="#${x.aba}"${i === agora ? ' aria-current="step"' : ''}>
           <span class="bola">${x.feito ? svg('check').replace('<svg', '<svg style="width:13px;height:13px;stroke-width:2.8;fill:none;stroke:currentColor"') : i + 1}</span><span>${esc(x.nome)}</span></a></li>`).join('')}</ol></nav>` : ''}
+      <section class="seu-dia" aria-label="O seu dia">
+        <article class="cartao dia-card dia-agenda"><header><h2>${ic('agenda')} Hoje</h2><span class="dia-data">${esc(new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }))}</span></header>
+          <div id="t-hoje"><p class="dica">Carregando…</p></div><a class="lnk" href="#agenda">Abrir a agenda</a></article>
+        <article class="cartao dia-card dia-fazer"><header><h2>${ic('sino')} Fazer hoje</h2><span class="dia-n" id="n-fazer"></span></header>
+          <div id="t-fazer"><p class="dica">Carregando…</p></div><a class="lnk" href="#lembretes">Todos os lembretes</a></article>
+        <article class="cartao dia-card dia-leads"><header><h2>${ic('pessoas')} Clientes que chegaram</h2><span class="dia-n" id="n-leads"></span></header>
+          <div id="t-ped"><p class="dica">Carregando…</p></div><a class="lnk" href="#sol">Ver as conversas</a></article>
+        <article class="cartao dia-card dia-google"><header><h2>${ic('nuvem')} No seu Google</h2></header>${quadroGoogle()}</article>
+        <article class="cartao dia-card dia-cerebro"><header><h2>${ic('cerebro')} O que falta o ${esc(NOME())} saber</h2></header>
+          ${faltam.length ? `<ul class="mini-lista">${faltam.map((i) => `<li><span class="quando">${(i.meio || (+i.parcial || 0) > 0) ? 'meio' : 'falta'}</span><span><b>${esc(i.nome || (DICAS[i.id] || {}).nome || '')}</b></span></li>`).join('')}</ul>` : `<p class="dica">Ele sabe tudo o que precisa. Continue mandando novidades.</p>`}
+          <a class="lnk" href="#cerebro">Ensinar</a></article>
+      </section>
+      <h2 class="mesa-titulo">A sua equipe</h2>
       <section class="mesa" aria-label="Os seus agentes">
         ${estacoes.map((e) => `<article class="estacao e-${e.k}">
           <header><span class="luz ${e.luz}" aria-hidden="true"></span><div><h2>${esc(e.nome)}</h2><p>${esc(e.papel)}</p></div></header>
           <p class="estado">${esc(e.estado)}</p>
           <p class="medida">${e.n == null ? '<b class="nada">—</b>' : `<b>${inteiro(e.n)}</b>`}<span>${e.n == null ? '' : esc(e.un)}${e.resto ? ` · ${esc(e.resto)}` : ''}</span></p>
           <footer>${e.acoes}</footer></article>`).join('')}
-      </section>
-      <div class="bento dia">
-        <article class="cartao tile"><h2>${ic('agenda')} Hoje</h2><div id="t-hoje"><p class="dica">Carregando…</p></div><a class="lnk" href="#agenda">Abrir a agenda</a></article>
-        <article class="cartao tile"><h2>${ic('pessoas')} Quem precisa de você</h2><div id="t-ped"><p class="dica">Carregando…</p></div><a class="lnk" href="#clientes">Abrir os clientes</a></article>
-        <article class="cartao tile leve cerebro-mini"><h2>${ic('cerebro')} O que falta o ${esc(NOME())} saber</h2>
-          ${faltam.length ? `<ul class="mini-lista">${faltam.map((i) => `<li><span class="quando">${(i.meio || (+i.parcial || 0) > 0) ? 'meio' : 'falta'}</span><span><b>${esc(i.nome || (DICAS[i.id] || {}).nome || '')}</b></span></li>`).join('')}</ul>` : `<p>Ele sabe tudo o que precisa. Continue mandando novidades.</p>`}
-          <a class="lnk" href="#cerebro">Ensinar</a></article>
-      </div></section>`;
+      </section></section>`;
     enche(alvo);
     const bp = $('pausar');
     if (bp) bp.onclick = async () => { bp.disabled = true; const r = await api('/pausar', { pausado: !EU.pausado }); if (!r.erro) EU = r; mostra(); };
-    /* os quadros de hoje e dos pedidos chegam depois, sem segurar a tela */
+    /* 30/11 — O SEU DIA (pedido dele: "um painel moderno do dia da pessoa… a Dora salva no Drive, o Sol põe na agenda, os
+       leads preenchem a ficha… cores de contraste além do verde"). Três pedidos ao servidor, cada quadro chega sozinho;
+       a frase do topo junta os números quando os três chegam. Azul = agenda, âmbar = pede você, coral = atrasado. */
+    const conta = { agenda: null, fazer: null, novos: null };
+    const resumo = () => {
+      const el = $('dia-resumo'); if (!el || Object.values(conta).some((v) => v == null)) return;
+      const p = [];
+      p.push(`<span class="chip-dia c-agenda">${ic('agenda')}${conta.agenda ? `${conta.agenda} compromisso${conta.agenda > 1 ? 's' : ''}` : 'agenda livre'}</span>`);
+      if (conta.fazer) p.push(`<span class="chip-dia c-fazer">${ic('sino')}${conta.fazer} para fazer</span>`);
+      if (conta.novos) p.push(`<span class="chip-dia c-sol">${ic('pessoas')}${conta.novos} cliente${conta.novos > 1 ? 's' : ''} novo${conta.novos > 1 ? 's' : ''}</span>`);
+      el.innerHTML = p.join('');
+    };
     api('/agenda').then((r) => {
       const el = $('t-hoje'); if (!el) return;
-      const hoje = (r.agenda || []).filter((e) => e.dia === hojeIso());
+      const hoje = (r.agenda || []).filter((e) => e.dia === hojeIso()).sort((a, b) => String(a.hora || '00:00').localeCompare(String(b.hora || '00:00')));
       const ped = r.pedidos || [];
-      el.innerHTML = (hoje.length ? `<ul class="mini-lista">${hoje.slice(0, 4).map((e) => `<li><span class="quando">${esc(e.hora || 'dia todo')}</span><span><b>${esc(e.titulo)}</b>${e.com ? `<span class="dica">com ${esc(e.com)}</span>` : ''}</span></li>`).join('')}</ul>`
-        : '<p class="vazio">Nada marcado para hoje.</p>') + (ped.length ? `<p class="aviso atencao" style="margin-top:6px">${ic('relogio')}<span>${ped.length} pedido${ped.length > 1 ? 's' : ''} de horário para confirmar.</span></p>` : '');
-    });
-    /* o CRM no Início: quem precisa de você (novo sem resposta, parado sem próximo passo); toque abre a ficha */
+      conta.agenda = hoje.length; resumo();
+      const agora = new Date().toTimeString().slice(0, 5);
+      let marcou = false;
+      const linhas = hoje.map((e) => {
+        const passou = e.hora && e.hora < agora;
+        let marca = '';
+        if (!marcou && (!e.hora || e.hora >= agora) && hoje.some((x) => x.hora && x.hora < agora)) { marcou = true; marca = `<li class="tl-agora" aria-label="agora, ${agora}"><span>${agora}</span></li>`; }
+        return marca + `<li class="tl-item${passou ? ' passou' : ''}"><span class="tl-hora">${esc(e.hora || 'dia todo')}</span><span class="tl-txt"><b>${esc(e.titulo)}</b>${e.com ? `<span class="dica">com ${esc(e.com)}</span>` : ''}</span></li>`;
+      }).join('');
+      /* hoje livre: mostra o que vem a seguir, para o quadro nunca ficar morto */
+      const prox = (r.agenda || []).filter((e) => e.dia > hojeIso()).sort((x, y) => (x.dia + (x.hora || '')).localeCompare(y.dia + (y.hora || ''))).slice(0, 4);
+      const diaCurto = (d) => { const n = diasAte(d); return n === 1 ? 'amanhã' : new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric' }).replace('.', ''); };
+      el.innerHTML = (hoje.length ? `<ol class="timeline">${linhas}</ol>`
+        : `<p class="vazio">Nada marcado para hoje.</p>` + (prox.length ? `<p class="tl-prox">Vem aí</p><ol class="timeline">${prox.map((e) => `<li class="tl-item"><span class="tl-hora">${esc(diaCurto(e.dia))}<small>${esc(e.hora || '')}</small></span><span class="tl-txt"><b>${esc(e.titulo)}</b>${e.com ? `<span class="dica">com ${esc(e.com)}</span>` : ''}</span></li>`).join('')}</ol>`
+          : `<p class="dica">Quando um cliente marcar com o ${esc(NOME())}, aparece aqui e no seu Google Agenda.</p>`))
+        + (ped.length ? `<p class="aviso atencao" style="margin-top:8px">${ic('relogio')}<span>${ped.length} pedido${ped.length > 1 ? 's' : ''} de horário para confirmar. <a href="#agenda">Confirmar</a></span></p>` : '');
+    }).catch(() => { conta.agenda = 0; resumo(); });
+    api('/lembretes').then((r) => {
+      const el = $('t-fazer'); if (!el) return;
+      const A = (r.avisos || []).slice(0, 5);
+      conta.fazer = r.n || 0; resumo();
+      const n = $('n-fazer'); if (n && r.n) n.textContent = r.n;
+      const urg = { atrasado: 'atrasado', hoje: 'hoje', amanha: 'amanhã' };
+      el.innerHTML = A.length ? `<ul class="fazer-lista">${A.map((a) => `<li class="fz ${esc(a.urgencia || '')}"><i aria-hidden="true"></i><span><b>${esc(a.titulo)}</b>${a.detalhe ? `<span class="dica">${esc(a.detalhe)}</span>` : ''}</span><em>${esc(urg[a.urgencia] || '')}</em></li>`).join('')}</ul>`
+        : `<p class="vazio">Nada pendente. Peça para a ${esc(ASSIST())} lembrar de qualquer coisa: "me lembra de pagar o aluguel dia 5".</p>`;
+    }).catch(() => { conta.fazer = 0; resumo(); });
+    /* os clientes que chegaram: o Sol anotou a ficha sozinho; toque abre a conversa na aba do Sol */
     api('/clientes').then((r) => {
       const el = $('t-ped'); if (!el) return;
-      const todos = r.fichas || [], l = todos.filter(precisa).slice(0, 4);
-      const lista = (v) => `<ul class="mini-lista">${v.map((f) => `<li><span class="quando">${esc(quandoCurto(f.ultimo))}</span><span><button type="button" class="lnk-ficha" data-abre-ficha="${esc(f.id)}">${esc(nomeDe(f))}</button><span class="dica">${esc(precisa(f) === 'novo' ? 'novo: responder' : precisa(f) === 'parado' ? 'parado, sem próximo passo' : ((f.pedidos || [])[0] || {}).assunto || '')}</span></span></li>`).join('')}</ul>`;
-      el.innerHTML = l.length ? `<p class="dica"><b>${(r.resumo || {}).precisa || l.length}</b> precisa${l.length > 1 ? 'm' : ''} de você</p>` + lista(l)
-        : todos.length ? `<p class="dica">Ninguém esperando. ${inteiro((r.resumo || {}).fechados_mes || 0)} fechado${(r.resumo || {}).fechados_mes === 1 ? '' : 's'} no mês.</p>` + lista(todos.slice(0, 3))
-        : `<p class="vazio">Quando o ${esc(NOME())} anotar o primeiro pedido, o cliente aparece aqui, já com a ficha.</p>`;
-      el.querySelectorAll('[data-abre-ficha]').forEach((b) => b.onclick = () => abreFicha(b.dataset.abreFicha));
-    });
+      const todos = (r.fichas || []).filter((f) => !f.teste);
+      const ordem = (f) => (precisa(f) === 'novo' ? 0 : precisa(f) ? 1 : 2);
+      const l = todos.slice().sort((a, b) => ordem(a) - ordem(b) || String(b.ultimo || '').localeCompare(String(a.ultimo || ''))).slice(0, 5);
+      conta.novos = todos.filter((f) => f.situacao === 'novo').length; resumo();
+      const n = $('n-leads'); if (n && (r.resumo || {}).precisa) n.textContent = r.resumo.precisa;
+      el.innerHTML = l.length ? `<ul class="lead-lista">${l.map((f) => `<li><button type="button" class="lead" data-conversa="${esc(f.id)}">
+          <span class="lead-av" aria-hidden="true">${esc((nomeDe(f)[0] || '?').toUpperCase())}</span>
+          <span class="lead-txt"><b>${esc(nomeDe(f))}</b><span class="dica">${esc(precisa(f) === 'novo' ? 'novo: ninguém respondeu ainda' : precisa(f) === 'parado' ? 'parado, sem próximo passo' : ((f.pedidos || [])[0] || {}).assunto || ROT_SIT[f.situacao] || '')}</span></span>
+          <span class="lead-meta">${canalChip(f.origem)}<span class="quando">${esc(quandoCurto(f.ultimo))}</span></span></button></li>`).join('')}</ul>`
+        : `<p class="vazio">Quando alguém escrever no seu WhatsApp ou Instagram, o ${esc(NOME())} responde e a pessoa aparece aqui, já com a ficha.</p>`;
+      el.querySelectorAll('[data-conversa]').forEach((b) => b.onclick = () => abreConversa(b.dataset.conversa));
+    }).catch(() => { conta.novos = 0; resumo(); });
+  }
+  const ROT_SIT = { novo: 'Novo', conversando: 'Conversando', fechado: 'Fechado', perdido: 'Perdido' };
+  const canalChip = (o) => (o === 'whatsapp' ? '<span class="canal-chip wa">WhatsApp</span>' : o === 'instagram' ? '<span class="canal-chip ig">Instagram</span>' : '');
+  /* o que mora no Google da pessoa: o Drive (a Dora guarda arquivos, notas e a planilha dos clientes) e a Agenda */
+  function quadroGoogle() {
+    const d = drive();
+    const linhas = [
+      d.ligado ? `<li class="g-ok">${ic('check')}<span><b>Google Drive conectado</b><span class="dica">O que você manda para a ${esc(ASSIST())} no WhatsApp vai sozinho para a pasta, com as notas e a planilha dos clientes.</span></span></li>`
+        : `<li>${ic('nuvem')}<span><b>Conecte o seu Drive</b><span class="dica">Mandou foto, PDF ou áudio para a ${esc(ASSIST())}? Vai direto para uma pasta sua, com backup dos clientes.</span></span></li>`,
+      `<li>${ic('agenda')}<span><b>Agenda no seu celular</b><span class="dica">Ligue uma vez e tudo o que o ${esc(NOME())} marca aparece no seu Google Agenda.</span></span></li>`,
+    ];
+    return `<ul class="google-lista">${linhas.join('')}</ul><div class="botoes">${d.ligado && d.pasta_link ? `<a class="bt pequeno fraco" href="${esc(d.pasta_link)}" target="_blank" rel="noopener">${svg('pasta')} Abrir a pasta</a>` : `<a class="bt pequeno fraco" href="#conectar">${svg('nuvem')} Conectar o Drive</a>`}<a class="lnk" href="#agenda">Ligar a agenda</a></div>`;
+  }
+  /* abrir uma conversa a partir de qualquer tela: a aba do Sol abre já nela */
+  function abreConversa(id) {
+    try { sessionStorage.setItem('sol-abre', id); } catch (_) {}
+    if (abaAtual() === 'sol') mostra(); else location.hash = 'sol';
+  }
+
+  /* ---------- a aba do SOL (30/11, pedido dele: "SOL no lugar do Testar e nesse menu vão ficar as conversas como se fosse
+     o WhatsApp, os históricos, como é na Milla imobiliária: clientes chegam, os LEADS; deixe moderno"). À esquerda a lista
+     (quem chegou, por onde, quando, o selo de novo); à direita a conversa, com Assumir/Devolver e a ficha. Responder daqui
+     manda pelo canal da pessoa e o Sol fica quieto com ela por 24 h. O Testar mora na segunda aba. ---------- */
+  const abasSol = (modo) => `<nav class="abas-sol" aria-label="O ${esc(NOME())}"><a href="#sol"${modo !== 'testar' ? ' aria-current="page"' : ''}>${svg('balao')} Conversas</a><a href="#testar"${modo === 'testar' ? ' aria-current="page"' : ''}>${svg('play')} Testar o ${esc(NOME())}</a></nav>`;
+  let SOL_FILTRO = 'todos';
+  async function telaSol(alvo, topo, modo) {
+    if (modo === 'testar') return telaTestar(alvo, topo + abasSol('testar'));
+    alvo.innerHTML = `<section class="aba sol">${topo}${abasSol('conversas')}
+      <div class="cabeca-aba"><div><p class="rotulo">${esc(NOME())} · atendimento</p><h1>Conversas</h1>
+        <p class="lede">Quem escreveu no seu WhatsApp e no Instagram, o que o ${esc(NOME())} respondeu e quem precisa de você.</p></div></div>
+      <div class="zap" id="zap"><aside class="zap-lista"><div class="zap-busca"><input type="search" id="zap-q" placeholder="Procurar pelo nome" aria-label="Procurar pelo nome"></div>
+        <div class="zap-filtros" role="group" aria-label="Mostrar">${[['todos', 'Todos'], ['novos', 'Novos'], ['voce', 'Precisam de você'], ['whatsapp', 'WhatsApp'], ['instagram', 'Instagram']].map(([k, n]) => `<button type="button" data-f="${k}" aria-pressed="${SOL_FILTRO === k}">${n}</button>`).join('')}</div>
+        <ul id="zap-itens" class="zap-itens"><li class="dica" style="padding:16px">Carregando…</li></ul></aside>
+        <div class="zap-conversa" id="zap-conv"><div class="zap-vazio">${svg('balao')}<p>Escolha uma conversa.</p></div></div></div></section>`;
+    enche(alvo);
+    const r = await api('/clientes');
+    if (abaAtual() !== 'sol') return;
+    const todos = (r.fichas || []).filter((f) => !f.teste && f.origem !== 'cadastro')
+      .sort((a, b) => String(b.ultimo || '').localeCompare(String(a.ultimo || '')));
+    const assumidos = r.assumidos || {};
+    let aberta = null; try { aberta = sessionStorage.getItem('sol-abre'); sessionStorage.removeItem('sol-abre'); } catch (_) {}
+    const ul = $('zap-itens'), q = $('zap-q');
+    const passa = (f) => {
+      const t = (q.value || '').trim().toLowerCase();
+      if (t && !nomeDe(f).toLowerCase().includes(t)) return false;
+      if (SOL_FILTRO === 'novos') return f.situacao === 'novo';
+      if (SOL_FILTRO === 'voce') return !!precisa(f) || !!assumidos[f.id];
+      if (SOL_FILTRO === 'whatsapp' || SOL_FILTRO === 'instagram') return f.origem === SOL_FILTRO;
+      return true;
+    };
+    const desenha = () => {
+      const L = todos.filter(passa);
+      ul.innerHTML = L.length ? L.map((f) => `<li><button type="button" class="zap-item${f.id === aberta ? ' ativo' : ''}" data-id="${esc(f.id)}">
+          <span class="lead-av" aria-hidden="true">${esc((nomeDe(f)[0] || '?').toUpperCase())}</span>
+          <span class="zi-txt"><span class="zi-linha"><b>${esc(nomeDe(f))}</b><span class="quando">${esc(quandoCurto(f.ultimo))}</span></span>
+            <span class="zi-linha"><span class="dica">${esc(((f.pedidos || [])[0] || {}).assunto || ROT_SIT[f.situacao] || '')}</span>${f.situacao === 'novo' ? '<span class="zi-novo">novo</span>' : assumidos[f.id] ? '<span class="zi-voce">você</span>' : ''}</span>
+            <span class="zi-linha">${canalChip(f.origem)}</span></span></button></li>`).join('')
+        : `<li class="zap-nada">${todos.length ? 'Ninguém neste filtro.' : `Ainda não chegou ninguém. Quando um cliente escrever no seu WhatsApp ou Instagram, a conversa aparece aqui. Enquanto isso, <a href="#testar">teste o ${esc(NOME())}</a>.`}</li>`;
+      ul.querySelectorAll('[data-id]').forEach((b) => b.onclick = () => { aberta = b.dataset.id; desenha(); abre(aberta); });
+    };
+    q.oninput = desenha;
+    alvo.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { SOL_FILTRO = b.dataset.f; alvo.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); desenha(); });
+    const zap = $('zap'), cv = $('zap-conv');
+    const abre = async (id) => {
+      const f = todos.find((x) => x.id === id); if (!f) return;
+      zap.classList.add('com-conversa');
+      if (!window.matchMedia('(min-width: 900px)').matches) zap.scrollIntoView({ block: 'start' });
+      cv.innerHTML = `<header class="zc-topo"><button type="button" class="bt-ic zc-volta" aria-label="Voltar para a lista">${svg('seta')}</button>
+          <span class="lead-av" aria-hidden="true">${esc((nomeDe(f)[0] || '?').toUpperCase())}</span>
+          <div class="zc-quem"><b>${esc(nomeDe(f))}</b><span id="zc-estado" class="dica">${canalChip(f.origem)}</span></div>
+          <div class="zc-acoes"><button type="button" class="bt pequeno fraco" id="zc-assume" hidden></button><button type="button" class="bt pequeno fraco" id="zc-ficha">Ficha</button></div></header>
+        <div class="zc-msgs" id="zc-msgs" role="log" aria-live="polite"><p class="dica" style="margin:auto">Carregando a conversa…</p></div>
+        <form class="zc-escrever" id="zc-f"><textarea id="zc-txt" rows="1" placeholder="Escreva a resposta…" aria-label="Escrever a resposta"></textarea><button class="bt" type="submit" aria-label="Enviar">${svg('enviar')}</button></form>
+        <p class="zc-dica dica" id="zc-dica">Respondendo por aqui, o ${esc(NOME())} fica quieto com essa pessoa por 24 horas.</p>`;
+      cv.querySelector('.zc-volta').onclick = () => { zap.classList.remove('com-conversa'); aberta = null; desenha(); };
+      $('zc-ficha').onclick = () => abreFicha(f.id);
+      const box = $('zc-msgs');
+      const bolha = (m) => `<div class="zm ${m.quem === 'sol' ? 'nos' : 'eles'}"><p>${esc(m.texto)}</p>${m.quando ? `<time>${esc(new Date(m.quando).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }))}</time>` : ''}</div>`;
+      const estado = (st) => {
+        const b = $('zc-assume'), e = $('zc-estado'); if (!b || !st) return;
+        b.hidden = !st.pode;
+        b.textContent = st.assumido ? `Devolver para o ${NOME()}` : 'Assumir a conversa';
+        b.onclick = async () => { b.disabled = true; const x = await api('/cliente-assumir', { id: f.id, acao: st.assumido ? 'devolver' : 'assumir' }); b.disabled = false; if (!x.erro) { if (x.assumido) assumidos[f.id] = x.ate || true; else delete assumidos[f.id]; estado({ ...st, assumido: !!x.assumido }); } };
+        e.innerHTML = canalChip(f.origem) + `<span class="zc-quem-st ${st.assumido ? 'voce' : 'sol'}">${st.assumido ? 'você está respondendo' : `${esc(NOME())} respondendo`}</span>`;
+      };
+      const c = await api('/conversa', { id: f.id });
+      if (aberta !== id) return;
+      if (c.erro) { box.innerHTML = aviso('erro', c.erro); return; }
+      box.innerHTML = (c.msgs || []).length ? (c.guardado ? `<p class="zc-aviso">Mostrando as últimas 72 horas desta conversa.</p>` : '') + c.msgs.map(bolha).join('')
+        : `<p class="zc-aviso">${c.guardado ? 'As mensagens ficam aqui por 72 horas. Esta conversa já passou disso; o que importa ficou anotado na ficha.' : 'Sem mensagens para mostrar.'}</p>`;
+      box.scrollTop = box.scrollHeight;
+      estado(c.estado);
+      const txt = $('zc-txt');
+      txt.oninput = () => { txt.style.height = 'auto'; txt.style.height = Math.min(140, txt.scrollHeight + 2) + 'px'; };
+      txt.onkeydown = (ev) => { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); $('zc-f').requestSubmit(); } };
+      $('zc-f').onsubmit = async (ev) => {
+        ev.preventDefault();
+        const t = txt.value.trim(); if (!t) return;
+        const bt = $('zc-f').querySelector('button'); bt.disabled = true;
+        const x = await api('/conversa', { id: f.id, texto: t });
+        bt.disabled = false;
+        if (x.erro) { $('zc-dica').innerHTML = `<span style="color:var(--erro)">${esc(x.erro)}</span>`; return; }
+        txt.value = ''; txt.oninput();
+        box.querySelector('.zc-aviso')?.remove();
+        box.insertAdjacentHTML('beforeend', bolha({ quem: 'sol', texto: t, quando: x.enviado }));
+        box.scrollTop = box.scrollHeight;
+        assumidos[f.id] = true; estado(x.estado || { pode: true, assumido: true });
+        $('zc-dica').textContent = `Enviado. O ${NOME()} fica quieto com essa pessoa por 24 horas (ou até você devolver).`;
+      };
+    };
+    desenha();
+    if (aberta) abre(aberta);
+    else if (window.matchMedia('(min-width: 900px)').matches && todos.length) { aberta = todos[0].id; desenha(); abre(aberta); }
   }
 
   /* ---------- conversa (serve para treinar e para testar) ---------- */
@@ -924,7 +1084,7 @@
         { rotulo: 'Em inglês', texto: 'Hi! Do you ship abroad?', manda: true },
       ],
     });
-    $('limpar').onclick = async () => { await api('/testar', { limpar: true }); telaTestar(alvo, ''); };
+    $('limpar').onclick = async () => { await api('/testar', { limpar: true }); telaTestar(alvo, abasSol('testar')); };
     /* a conversa que já aconteceu volta para a tela (o servidor guarda 72 h); o que foi escrito enquanto carregava fica no fim */
     api('/testar', { historico: true }).then((r) => {
       if (!r || !Array.isArray(r.msgs) || !r.msgs.length || !$('chat-testar')) return;

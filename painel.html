@@ -1041,6 +1041,142 @@ body.ficha-aberta { overflow: hidden; }
 .mkt-rapido { margin-top: 4px; }
 .mkt-rapido > summary { cursor: pointer; font-weight: 700; color: var(--grafite); padding: 10px 2px; min-height: 44px; }
 @media (prefers-reduced-motion: reduce) { .est-andando .est-passo::before { animation: none; } }
+
+/* =====================================================================
+   30/11 — O SEU DIA e a ABA DO SOL (pedido dele: "cores de contraste além do verde"; "as conversas como no WhatsApp").
+   Cores com papel fixo: azul = agenda, âmbar = pede você, coral = atrasado, teal = o Sol, laranja = a Dora.
+   ===================================================================== */
+:root { --cor-agenda: #7DB7FF; --cor-atencao: #F2B84B; --cor-atraso: #FF7A6B; }
+:root[data-theme="light"] { --cor-agenda: #2F6FD0; --cor-atencao: #A86F00; --cor-atraso: #C2412F; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --cor-agenda: #2F6FD0; --cor-atencao: #A86F00; --cor-atraso: #C2412F; } }
+
+.dia-resumo { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; min-height: 0; }
+.dia-resumo:empty { display: none; }
+.chip-dia { --c: var(--cor-sol); display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 9px; border-radius: 999px; font: 600 14px var(--sans);
+  color: var(--tinta); background: color-mix(in srgb, var(--c) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent); }
+.chip-dia .ic { color: var(--c); } .chip-dia .ic svg { width: 16px; height: 16px; }
+.chip-dia.c-agenda { --c: var(--cor-agenda); } .chip-dia.c-fazer { --c: var(--cor-atencao); } .chip-dia.c-sol { --c: var(--cor-sol); }
+
+.seu-dia { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; margin-top: 6px; }
+.dia-card { --c: var(--cor-sol); position: relative; display: grid; align-content: start; gap: 12px; overflow: hidden; }
+.dia-card::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: var(--c); }
+.dia-card > header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dia-card > header h2 { display: flex; align-items: center; gap: 8px; font-size: 20px; }
+.dia-card > header .ic { color: var(--c); }
+.dia-card > .lnk { justify-self: start; margin-left: -6px; }
+.dia-data { font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--cinza); }
+.dia-n:not(:empty) { min-width: 26px; height: 26px; padding: 0 8px; display: grid; place-items: center; border-radius: 999px; font: 700 13px var(--mono); color: var(--papel); background: var(--c); }
+.dia-agenda { --c: var(--cor-agenda); grid-column: span 5; grid-row: span 2; }
+.dia-fazer { --c: var(--cor-atencao); grid-column: span 7; }
+.dia-leads { --c: var(--cor-sol); grid-column: span 7; }
+.dia-google { --c: var(--cor-dora); grid-column: span 6; }
+.dia-cerebro { --c: #C9A6FF; grid-column: span 6; }
+
+.timeline { list-style: none; margin: 0; padding: 0 0 0 4px; display: grid; gap: 0; }
+.tl-item { position: relative; display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; padding: 10px 0 10px 18px; }
+.tl-item::before { content: ''; position: absolute; left: 3px; top: 0; bottom: 0; width: 2px; background: color-mix(in srgb, var(--cor-agenda) 28%, transparent); }
+.tl-item::after { content: ''; position: absolute; left: -1px; top: 17px; width: 10px; height: 10px; border-radius: 50%; background: var(--folha); box-shadow: 0 0 0 2px var(--cor-agenda); }
+.tl-item.passou { opacity: .55; } .tl-item.passou::after { background: var(--cor-agenda); }
+.tl-hora { font: 700 14px var(--mono); color: var(--cor-agenda); padding-top: 1px; }
+.tl-prox { margin-top: 6px; font: 600 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cinza); }
+.tl-hora small { display: block; font-size: 12px; color: var(--cinza); }
+.tl-txt { display: grid; gap: 1px; } .tl-txt b { font-weight: 700; }
+.tl-agora { position: relative; height: 0; margin: 4px 0; border-top: 2px dashed var(--cor-atraso); }
+.tl-agora span { position: absolute; left: 18px; top: -11px; padding: 0 6px; font: 700 11px var(--mono); color: var(--cor-atraso); background: var(--folha); border-radius: 4px; }
+
+.fazer-lista, .lead-lista, .google-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.fz { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: start; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--card-borda); }
+.fz:last-child { border-bottom: 0; }
+.fz > i { width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; background: var(--cor-atencao); }
+.fz.atrasado > i { background: var(--cor-atraso); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor-atraso) 20%, transparent); }
+.fz.amanha > i { background: var(--cor-agenda); }
+.fz > span { display: grid; gap: 1px; } .fz em { font: 600 11.5px var(--mono); font-style: normal; text-transform: uppercase; letter-spacing: .06em; color: var(--cor-atencao); padding-top: 3px; }
+.fz.atrasado em { color: var(--cor-atraso); } .fz.amanha em { color: var(--cor-agenda); }
+
+.lead { width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 56px; padding: 6px 8px; margin: 0 -8px;
+  border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.lead:hover { background: color-mix(in srgb, var(--cor-sol) 9%, transparent); }
+.lead-av { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 700 17px var(--serif); color: var(--papel);
+  background: linear-gradient(135deg, var(--cor-sol), color-mix(in srgb, var(--cor-sol) 55%, var(--cor-agenda))); }
+.lead-txt { display: grid; min-width: 0; } .lead-txt b, .lead-txt .dica { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lead-meta { display: grid; justify-items: end; gap: 3px; } .lead-meta .quando { font: 600 12px var(--mono); color: var(--cinza); }
+.canal-chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font: 700 11px var(--sans); letter-spacing: .02em; }
+.canal-chip.wa { color: #0E7A3E; background: #DFF6E7; } .canal-chip.ig { color: #A0246A; background: #FBE3F0; }
+:root[data-theme="dark"] .canal-chip.wa { color: #7BE3A4; background: #12321F; } :root[data-theme="dark"] .canal-chip.ig { color: #F59ACB; background: #3A1729; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .canal-chip.wa { color: #7BE3A4; background: #12321F; } :root:not([data-theme="light"]) .canal-chip.ig { color: #F59ACB; background: #3A1729; } }
+
+.google-lista li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; padding: 4px 0; }
+.google-lista li > span { display: grid; gap: 1px; } .google-lista .ic { color: var(--cinza); } .google-lista .g-ok .ic { color: var(--cor-dora); }
+.dia-card .botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.mesa-titulo { margin: 26px 0 12px; font-size: 22px; }
+
+@media (max-width: 980px) {
+  .dia-agenda, .dia-fazer, .dia-leads, .dia-google, .dia-cerebro { grid-column: span 6; grid-row: auto; }
+}
+@media (max-width: 640px) {
+  .seu-dia { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .dia-agenda, .dia-fazer, .dia-leads, .dia-google, .dia-cerebro { grid-column: 1 / -1; }
+  .tl-item { grid-template-columns: 58px minmax(0, 1fr); }
+}
+
+/* a aba do Sol: lista + conversa, como no WhatsApp */
+.abas-sol { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 14px; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1px var(--card-borda); }
+.abas-sol a { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 16px; border-radius: 999px; font: 700 15px var(--sans); color: var(--grafite); text-decoration: none; }
+.abas-sol a svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; }
+.abas-sol a[aria-current="page"] { color: var(--papel); background: var(--cor-sol); }
+.zap { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); height: min(76vh, 760px); border-radius: var(--raio-g, 20px); overflow: hidden;
+  background: var(--card); box-shadow: inset 0 0 0 1px var(--card-borda); }
+.zap-lista { display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-height: 0; border-right: 1px solid var(--card-borda); }
+.zap-busca { padding: 12px 12px 6px; } .zap-busca input { width: 100%; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--card-borda); background: var(--papel); color: var(--tinta); font: 16px var(--sans); }
+.zap-filtros { display: flex; gap: 6px; padding: 4px 12px 10px; overflow-x: auto; scrollbar-width: none; }
+.zap-filtros button { flex: none; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--card-borda); background: none; color: var(--grafite); font: 600 13.5px var(--sans); cursor: pointer; }
+.zap-filtros button[aria-pressed="true"] { color: var(--papel); background: var(--cor-sol); border-color: transparent; }
+.zap-itens { list-style: none; margin: 0; padding: 0 6px 10px; overflow-y: auto; }
+.zap-item { width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px; border: 0; border-radius: 14px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.zap-item .lead-av { width: 44px; height: 44px; }
+.zap-item:hover { background: color-mix(in srgb, var(--cor-sol) 8%, transparent); }
+.zap-item.ativo { background: color-mix(in srgb, var(--cor-sol) 16%, transparent); }
+.zi-txt { display: grid; gap: 2px; min-width: 0; }
+.zi-linha { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.zi-linha b, .zi-linha .dica { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zi-linha .quando { flex: none; font: 600 12px var(--mono); color: var(--cinza); }
+.zi-novo, .zi-voce { flex: none; padding: 0 8px; border-radius: 999px; font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.zi-novo { color: var(--papel); background: var(--cor-sol); } .zi-voce { color: var(--papel); background: var(--cor-atencao); }
+.zap-nada { padding: 18px 12px; color: var(--grafite); font-size: 15px; }
+.zap-conversa { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; min-height: 0; min-width: 0;
+  background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--cor-sol) 7%, transparent), transparent 60%); }
+.zap-vazio { grid-row: 1 / -1; display: grid; place-content: center; justify-items: center; gap: 10px; color: var(--cinza); }
+.zap-vazio svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .6; }
+.zc-topo { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--card-borda); }
+.zc-volta { display: none; } .zc-volta svg { transform: rotate(180deg); }
+.zc-quem { display: grid; gap: 2px; min-width: 0; flex: 1; } .zc-quem b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zc-quem .dica { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.zc-quem-st { font: 600 12px var(--mono); } .zc-quem-st.sol { color: var(--cor-sol); } .zc-quem-st.voce { color: var(--cor-atencao); }
+.zc-acoes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.zc-msgs { display: flex; flex-direction: column; gap: 8px; padding: 18px 16px; overflow-y: auto; }
+.zm { max-width: min(78%, 560px); padding: 9px 13px 6px; border-radius: 18px; display: grid; gap: 2px; }
+.zm p { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15.5px; line-height: 1.45; }
+.zm time { justify-self: end; font: 500 11px var(--mono); opacity: .65; }
+.zm.eles { align-self: flex-start; background: var(--folha); box-shadow: inset 0 0 0 1px var(--card-borda); border-bottom-left-radius: 6px; }
+.zm.nos { align-self: flex-end; color: #03201B; background: linear-gradient(135deg, #35E0BF, #1FB59F); border-bottom-right-radius: 6px; }
+.zc-aviso { align-self: center; padding: 4px 12px; border-radius: 999px; font: 600 12px var(--mono); color: var(--cinza); background: color-mix(in srgb, var(--tinta) 6%, transparent); text-align: center; }
+.zc-escrever { display: flex; gap: 8px; align-items: flex-end; padding: 10px 12px 4px; border-top: 1px solid var(--card-borda); }
+.zc-escrever textarea { flex: 1; min-height: 44px; max-height: 140px; padding: 10px 14px; border-radius: 22px; border: 1px solid var(--card-borda); background: var(--papel); color: var(--tinta); font: 16px/1.4 var(--sans); resize: none; }
+.zc-escrever .bt { width: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+.zc-dica { padding: 2px 16px 10px; font-size: 13px; }
+@media (max-width: 899px) {
+  .zap { grid-template-columns: minmax(0, 1fr); height: calc(100dvh - 230px); min-height: 460px; }
+  .zap-lista { border-right: 0; }
+  .zap-conversa { display: none; }
+  .zap.com-conversa .zap-lista { display: none; }
+  .zap.com-conversa .zap-conversa { display: grid; }
+  .zc-volta { display: inline-grid; }
+  .zc-topo { flex-wrap: wrap; padding: 10px 12px; }
+  .zc-acoes { order: 3; width: 100%; justify-content: flex-start; }
+  .zc-acoes .bt { min-height: 40px; padding: 0 12px; }
+  .aba.sol:has(.zap.com-conversa) .cabeca-aba { display: none; }
+  .zap.com-conversa { height: calc(100dvh - 190px); }
+}
 </style>
 </head>
 <body>
